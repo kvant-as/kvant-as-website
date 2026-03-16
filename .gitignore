@@ -1,0 +1,17 @@
+.vscode
+*.pyc
+*.pyo
+
+# app
+.venv/
+.env
+
+# logs
+*.log
+logs/
+
+# databse
+data/
+*.db
+*.sqlite3
+*.sql

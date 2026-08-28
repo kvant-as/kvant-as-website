@@ -1,7 +1,233 @@
 {% extends "base.html" %}
-{% block title %}Квант-АC | Научно-производственное республиканское унитарное предприятие{% endblock %}
+{% block title %}{{ _('Квант-АС — автоматизированные системы управления и зуботехническая лаборатория') }}{% endblock %}
 {% block content %}
 
+<!-- Hero -->
+<section class="relative overflow-hidden">
+    <div class="absolute -right-32 -top-32 w-[36rem] h-[36rem] rounded-full bg-accent/20 blur-[100px] animate-drift"></div>
+    <div class="absolute -left-40 top-40 w-[26rem] h-[26rem] rounded-full bg-accent-cyan/10 blur-[100px] animate-drift" style="animation-delay: -7s;"></div>
 
+    <div class="relative max-w-6xl mx-auto px-6 pt-20 pb-16 md:pt-28 md:pb-20">
+        <div class="text-xs font-mono uppercase tracking-[0.2em] text-muted mb-6 animate-fade-up">
+            {{ _('УП «Квант-АС»') }}
+        </div>
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-light leading-[1.15] max-w-3xl animate-fade-up" style="text-wrap: balance; animation-delay: 0.1s;">
+            {{ _('Наша задача') }} — <span class="text-gradient font-semibold">{{ _('решить проблемы') }}</span> {{ _('вашего производства наиболее эффективно') }}
+        </h1>
+        <p class="mt-8 max-w-xl text-lg leading-relaxed text-muted animate-fade-up" style="animation-delay: 0.2s;">
+            {{ _('Проектируем и внедряем автоматизированные системы управления, а также изготавливаем зубные протезы и коронки для стоматологических поликлиник и кабинетов.') }}
+        </p>
+        <div class="mt-10 flex flex-wrap gap-4 animate-fade-up" style="animation-delay: 0.3s;">
+            <a href="/contact" class="inline-flex items-center gap-2 bg-gradient-to-r from-accent to-accent-cyan hover:opacity-90 text-ink rounded-full px-7 py-3.5 font-bold text-sm uppercase tracking-[0.06em] transition-opacity duration-300">
+                {{ _('Оставить заявку') }}
+            </a>
+            <a href="#services" class="btn-outline-gradient inline-flex items-center gap-2 px-7 py-3.5 font-bold text-sm uppercase tracking-[0.06em] text-white hover:text-accent-cyan transition-colors duration-300">
+                {{ _('Наши услуги') }}
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Statement -->
+<section class="max-w-6xl mx-auto px-6 py-16 md:py-24" data-reveal>
+    <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-light leading-[1.25] max-w-3xl" style="text-wrap: balance;">
+        {{ _('Мы помогаем') }} <span class="text-gradient font-semibold">{{ _('автоматизировать') }}</span> {{ _('производство и изготавливаем протезы для стоматологических клиник — быстро и с гарантией качества.') }}
+    </h2>
+</section>
+
+<!-- Stats -->
+<section class="max-w-6xl mx-auto px-6 py-16 md:py-24" data-reveal>
+    <div class="text-xs font-mono uppercase tracking-[0.2em] text-muted mb-3">{{ _('Показатели') }}</div>
+    <h2 class="font-display text-2xl md:text-3xl font-light max-w-xl mb-4" style="text-wrap: balance;">{{ _('Цифры говорят сами за себя') }}</h2>
+    <p class="max-w-xl text-muted leading-relaxed">{{ _('Ориентировочные показатели — уточняются под конкретный проект.') }}</p>
+
+    <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-8">
+        {% set stats = [
+            (_('40+'), _('лет опыта')),
+            (_('80+'), _('внедрённых АСУ ТП')),
+            (_('25+'), _('лет зуботехнической лаборатории')),
+            (_('24ч'), _('время реакции сервиса')),
+        ] %}
+        {% for value, label in stats %}
+        <div class="stagger-item border-t border-white/15 pt-4" style="--stagger-delay: {{ loop.index0 * 0.08 }}s;">
+            <div class="font-display text-5xl md:text-6xl font-light text-gradient" style="font-variant-numeric: tabular-nums;">{{ value }}</div>
+            <div class="mt-2 text-sm text-muted leading-relaxed">{{ label }}</div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="max-w-6xl mx-auto px-6 py-20 md:py-28" data-reveal>
+    <div class="mb-14 max-w-xl">
+        <div class="text-xs font-mono uppercase tracking-[0.2em] text-muted mb-3">{{ _('Услуги') }}</div>
+        <h2 class="font-display text-3xl md:text-4xl font-light" style="text-wrap: balance;">{{ _('Два направления работы') }}</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-px bg-white/10 border border-white/10">
+
+        <!-- ASU -->
+        <div class="stagger-item bg-ink p-8 md:p-10 hover:bg-surface transition-colors duration-300" style="--stagger-delay: 0s;">
+            <h3 class="font-display text-xl font-semibold mb-4">{{ _('Автоматизированные системы управления') }}</h3>
+            <p class="text-muted leading-relaxed mb-6">
+                {{ _('Полный цикл создания АСУ ТП: от проекта до пусконаладки и сдачи системы «под ключ».') }}
+            </p>
+            <ul class="space-y-3 text-sm text-white/80">
+                <li class="flex gap-3"><span class="w-1.5 h-1.5 mt-2 shrink-0 bg-accent"></span><span>{{ _('Разработка проекта АСУ ИТС') }}</span></li>
+                <li class="flex gap-3"><span class="w-1.5 h-1.5 mt-2 shrink-0 bg-accent"></span><span>{{ _('Пусконаладочные работы') }}</span></li>
+                <li class="flex gap-3"><span class="w-1.5 h-1.5 mt-2 shrink-0 bg-accent"></span><span>{{ _('Разработка информационных систем') }}</span></li>
+                <li class="flex gap-3"><span class="w-1.5 h-1.5 mt-2 shrink-0 bg-accent"></span><span>{{ _('Изготовление шкафов автоматики') }}</span></li>
+            </ul>
+            <a href="/services" class="group/link inline-flex items-center gap-1.5 mt-8 text-sm font-bold text-accent-cyan">
+                {{ _('Подробнее') }}
+                <span class="transition-transform duration-300 group-hover/link:translate-x-1">→</span>
+            </a>
+        </div>
+
+        <!-- Dental -->
+        <div class="stagger-item bg-ink p-8 md:p-10 hover:bg-surface transition-colors duration-300" style="--stagger-delay: 0.12s;">
+            <h3 class="font-display text-xl font-semibold mb-4">{{ _('Зуботехническая лаборатория') }}</h3>
+            <p class="text-muted leading-relaxed mb-6">
+                {{ _('Металлокерамическая лаборатория для стоматологических поликлиник и кабинетов — более 25 лет опыта.') }}
+            </p>
+            <ul class="space-y-3 text-sm text-white/80">
+                <li class="flex gap-3"><span class="w-1.5 h-1.5 mt-2 shrink-0 bg-accent"></span><span>{{ _('Литьё каркасов и цельнолитых протезов') }}</span></li>
+                <li class="flex gap-3"><span class="w-1.5 h-1.5 mt-2 shrink-0 bg-accent"></span><span>{{ _('Бюгельное протезирование') }}</span></li>
+                <li class="flex gap-3"><span class="w-1.5 h-1.5 mt-2 shrink-0 bg-accent"></span><span>{{ _('Термопрессование из ацеталовых смол') }}</span></li>
+                <li class="flex gap-3"><span class="w-1.5 h-1.5 mt-2 shrink-0 bg-accent"></span><span>{{ _('Цифровое моделирование и 3D-печать') }}</span></li>
+            </ul>
+            <a href="/services" class="group/link inline-flex items-center gap-1.5 mt-8 text-sm font-bold text-accent-cyan">
+                {{ _('Подробнее') }}
+                <span class="transition-transform duration-300 group-hover/link:translate-x-1">→</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Projects — каталог-кейсы: наводишь на плитку, картинка сменяется видео -->
+<section class="bg-surface" data-reveal>
+    <div class="max-w-6xl mx-auto px-6 py-20 md:py-28">
+        <div class="mb-14 max-w-xl flex flex-wrap items-end justify-between gap-4">
+            <div>
+                <div class="text-xs font-mono uppercase tracking-[0.2em] text-muted mb-3">{{ _('Референсы') }}</div>
+                <h2 class="font-display text-3xl md:text-4xl font-light" style="text-wrap: balance;">{{ _('Наши системы работают на значимых объектах страны') }}</h2>
+            </div>
+        </div>
+
+        {#
+          Плитки собираются из БД (website.models.Project, featured=True) — единый
+          источник с каталогом /projects, редактируется через /admin/projects.
+        #}
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for project in featured_projects %}
+            <a href="{{ url_for('views.project_detail_page', slug=project.slug) }}" class="stagger-item project-tile group relative aspect-[4/5] overflow-hidden bg-white/5 border border-white/10 hover:border-accent-cyan transition-colors duration-300" style="--stagger-delay: {{ (loop.index0 % 3) * 0.1 }}s;">
+                {% if project.image %}
+                <img
+                    src="{{ url_for('static', filename='img/' + project.image) }}"
+                    alt="{{ project.name }}"
+                    class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    loading="lazy"
+                >
+                {% endif %}
+                {% if project.video %}
+                <video
+                    src="{{ url_for('static', filename='video/' + project.video) }}"
+                    class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                ></video>
+                {% endif %}
+                <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent"></div>
+                <span class="absolute top-4 right-4 w-2 h-2 rounded-full bg-gradient-to-r from-accent to-accent-cyan opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+                <div class="absolute left-0 right-0 bottom-0 p-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                    <div class="text-[11px] font-mono uppercase tracking-[0.14em] text-accent-cyan mb-1">{{ get_category_label(project.category) }}</div>
+                    <span class="text-white font-display font-semibold">{{ project.name }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+
+        <div class="mt-10">
+            <a href="{{ url_for('views.projects_page') }}" class="group/link inline-flex items-center gap-1.5 text-sm font-bold text-accent-cyan">
+                {{ _('Все проекты') }}
+                <span class="transition-transform duration-300 group-hover/link:translate-x-1">→</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+{% if latest_news %}
+<!-- Latest news -->
+<section class="max-w-6xl mx-auto px-6 py-20 md:py-28" data-reveal>
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div>
+            <div class="text-xs font-mono uppercase tracking-[0.2em] text-muted mb-3">{{ _('Новости') }}</div>
+            <h2 class="font-display text-3xl md:text-4xl font-light" style="text-wrap: balance;">{{ _('Последняя новость') }}</h2>
+        </div>
+        <a href="{{ url_for('views.news_page') }}" class="group/link inline-flex items-center gap-1.5 text-sm font-bold text-accent-cyan">
+            {{ _('Все новости') }}
+            <span class="transition-transform duration-300 group-hover/link:translate-x-1">→</span>
+        </a>
+    </div>
+
+    <a href="{{ url_for('views.news_detail_page', slug=latest_news.slug) }}" class="group grid md:grid-cols-2 gap-8 border border-white/10 hover:border-accent-cyan transition-colors duration-300 p-2">
+        <div class="aspect-[16/9] overflow-hidden bg-white/5">
+            {% if latest_news.cover_image %}
+            <img src="{{ url_for('static', filename='img/' + latest_news.cover_image) }}" alt="{{ latest_news.title }}" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
+            {% endif %}
+        </div>
+        <div class="p-6 md:pr-10 flex flex-col justify-center">
+            <div class="text-xs font-mono uppercase tracking-[0.12em] text-accent-cyan mb-3">
+                {{ latest_news.published_at.strftime('%d.%m.%Y') if latest_news.published_at else '' }}
+            </div>
+            <h3 class="font-display text-xl md:text-2xl font-semibold mb-3">{{ latest_news.title }}</h3>
+            {% if latest_news.excerpt %}
+            <p class="text-white/70 leading-relaxed">{{ latest_news.excerpt }}</p>
+            {% endif %}
+            <div class="mt-6 flex items-center gap-1.5 text-sm font-bold text-accent-cyan">
+                {{ _('Читать') }} <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </div>
+        </div>
+    </a>
+</section>
+{% endif %}
+
+<!-- CTA — сплошной цветной блок, как "Join Our Team" у EPAM -->
+<section class="bg-gradient-to-br from-accent to-accent-cyan text-ink" data-reveal>
+    <div class="max-w-6xl mx-auto px-6 py-20 md:py-28 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+        <div class="max-w-lg">
+            <div class="text-xs font-bold uppercase tracking-[0.2em] mb-4">{{ _('Заявка') }}</div>
+            <h2 class="font-display text-3xl md:text-4xl font-semibold mb-4" style="text-wrap: balance;">{{ _('Готовы обсудить ваш объект?') }}</h2>
+            <p class="text-ink/70 leading-relaxed">{{ _('Расскажите о задаче — подберём решение для производства или клиники и рассчитаем стоимость.') }}</p>
+        </div>
+        <div class="flex flex-col gap-3 text-sm">
+            <a href="tel:+375173799196" class="inline-flex items-center justify-center gap-2 bg-ink hover:bg-ink/80 text-white rounded-full px-6 py-3 font-bold uppercase tracking-[0.04em] transition-colors duration-300 font-mono">
+                +375 (17) 379-91-96
+            </a>
+            <a href="/contact" class="inline-flex items-center justify-center gap-2 border border-ink/40 hover:border-ink text-ink rounded-full px-6 py-3 font-bold uppercase tracking-[0.04em] transition-colors duration-300">
+                {{ _('Форма заявки') }}
+            </a>
+        </div>
+    </div>
+</section>
+
+<script>
+  // Каталог: при наведении запускаем видео, при уходе — ставим на паузу и сбрасываем.
+  (function () {
+    document.querySelectorAll('.project-tile').forEach(function (tile) {
+      var video = tile.querySelector('video');
+      if (!video || !video.getAttribute('src')) return;
+      tile.addEventListener('mouseenter', function () {
+        video.currentTime = 0;
+        video.play().catch(function () {});
+      });
+      tile.addEventListener('mouseleave', function () {
+        video.pause();
+      });
+    });
+  })();
+</script>
 
 {% endblock %}

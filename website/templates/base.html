@@ -1,44 +1,344 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru" class="scroll-smooth">
   <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    
-    <title>{% block title %}{{ _('Квант-Ас') }}{% endblock %}</title>
+    <link rel="icon" href="{{ url_for('static', filename='img/logo/logo-kvant-еmpty.png') }}" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              ink: '#050507',
+              surface: '#0E0E11',
+              paper: '#FFFFFF',
+              muted: '#9CA3AF',
+              accent: {
+                DEFAULT: '#3B82F6',
+                dark: '#2563EB',
+                light: '#60A5FA',
+                cyan: '#22D3EE',
+              },
+            },
+            fontFamily: {
+              display: ['"Manrope"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+              sans: ['"Manrope"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+            keyframes: {
+              fadeUp: {
+                '0%': { opacity: 0, transform: 'translateY(24px)' },
+                '100%': { opacity: 1, transform: 'translateY(0)' },
+              },
+              drift: {
+                '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
+                '50%': { transform: 'translate(-4%, 5%) scale(1.08)' },
+              },
+            },
+            animation: {
+              'fade-up': 'fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both',
+              drift: 'drift 14s ease-in-out infinite',
+            },
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Фирменный градиент EPAM-style: синий → голубой. Используется на акцентных словах
+         в заголовках и на крупных цифрах статистики. */
+      .text-gradient {
+        background: linear-gradient(90deg, #3B82F6, #22D3EE);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      /* Кнопка с градиентной обводкой и прозрачным фоном — как "CONTACT US" у EPAM. */
+      .btn-outline-gradient {
+        position: relative;
+        border-radius: 9999px;
+        background: #050507;
+      }
+      .btn-outline-gradient::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 9999px;
+        padding: 1px;
+        background: linear-gradient(90deg, #3B82F6, #22D3EE);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+      }
+
+      /* Каждый [data-reveal] — это один "главный блок": целиком появляется одним движением
+         ровно в момент, когда докручиваешь до него. */
+      [data-reveal] {
+        opacity: 0;
+        transform: translateY(32px);
+        transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      [data-reveal].is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      /* Дочерние .stagger-item внутри блока подхватывают появление родителя вееером,
+         задержку каждого элемента задаёт --stagger-delay инлайн-стилем. */
+      [data-reveal] .stagger-item {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--stagger-delay, 0s),
+                    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--stagger-delay, 0s);
+      }
+      [data-reveal].is-visible .stagger-item {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .nav-link {
+        position: relative;
+      }
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 100%;
+        bottom: -4px;
+        height: 2px;
+        background: linear-gradient(90deg, #3B82F6, #22D3EE);
+        transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .nav-link:hover::after {
+        right: 0;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        [data-reveal],
+        [data-reveal] .stagger-item {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+        .animate-drift {
+          animation: none !important;
+        }
+        * {
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+
+    <title>{% block title %}{{ _('Квант-АС') }}{% endblock %}</title>
   </head>
-  <body class="bg-gray-50 min-h-screen flex flex-col">
+  <body class="bg-ink text-white font-sans min-h-screen flex flex-col antialiased">
     {% if not hide_header %}
-        <header>
-            <nav class="bg-brand text-white p-4 shadow-lg">
-                <div class="container mx-auto flex justify-between items-center">
-                    <span class="text-xl font-bold">{{ _('Квант-Ас') }}</span>
-                    <ul class="flex space-x-6">
-                        <li><a href="/" class="hover:text-gray-200">{{ _('Главная') }}</a></li>
-                        <li><a href="/about" class="hover:text-gray-200">{{ _('О нас') }}</a></li>
-                        <li><a href="/contact" class="hover:text-gray-200">{{ _('Контакты') }}</a></li>
-                    </ul>
+        <header class="sticky top-0 z-40 bg-ink/90 backdrop-blur border-b border-white/10">
+            <nav class="max-w-6xl mx-auto flex justify-between items-center px-6 py-5">
+                <a href="/" class="flex items-baseline gap-0.5 font-display text-lg font-extrabold tracking-tight">
+                    <span class="text-white">{{ _('квант-ас') }}</span>
+                </a>
+
+                <ul class="hidden md:flex items-center gap-8 text-xs font-bold uppercase tracking-[0.12em] text-white/70">
+                    <li><a href="/" class="nav-link hover:text-white transition-colors">{{ _('Главная') }}</a></li>
+                    <li><a href="/services" class="nav-link hover:text-white transition-colors">{{ _('Услуги') }}</a></li>
+                    <li><a href="/projects" class="nav-link hover:text-white transition-colors">{{ _('Проекты') }}</a></li>
+                    <li><a href="/news" class="nav-link hover:text-white transition-colors">{{ _('Новости') }}</a></li>
+                    <li><a href="/about" class="nav-link hover:text-white transition-colors">{{ _('О компании') }}</a></li>
+                    <li><a href="/contact" class="nav-link hover:text-white transition-colors">{{ _('Контакты') }}</a></li>
+                    <li>
+                        <details class="relative group">
+                            <summary class="list-none [&::-webkit-details-marker]:hidden flex items-center gap-1.5 cursor-pointer select-none hover:text-white transition-colors">
+                                {{ _('Ещё') }}
+                                <svg width="10" height="6" viewBox="0 0 10 6" fill="none" class="transition-transform duration-200 group-open:rotate-180">
+                                    <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </summary>
+                            <div class="absolute right-0 mt-3 min-w-[10rem] bg-surface border border-white/10 py-2 z-50 flex flex-col">
+                                <a href="{{ url_for('views.jobs_page') }}" class="block px-4 py-2.5 text-white/70 hover:text-white transition-colors">{{ _('Вакансии') }}</a>
+                                <a href="{{ url_for('views.licenses_page') }}" class="block px-4 py-2.5 text-white/70 hover:text-white transition-colors">{{ _('Лицензии') }}</a>
+                            </div>
+                        </details>
+                    </li>
+                </ul>
+
+                <div class="hidden md:flex items-center gap-5">
+                    <details class="relative group">
+                        <summary class="list-none [&::-webkit-details-marker]:hidden flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.1em] text-white/70 hover:text-white cursor-pointer select-none">
+                            {{ current_language.upper() }}
+                            <svg width="10" height="6" viewBox="0 0 10 6" fill="none" class="transition-transform duration-200 group-open:rotate-180">
+                                <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </summary>
+                        <div class="absolute right-0 mt-3 min-w-[9rem] bg-surface border border-white/10 py-2 z-50">
+                            {% for code, label in available_languages.items() %}
+                            <a href="{{ url_for('views.set_language', lang_code=code) }}" class="block px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] transition-colors {{ 'text-accent-cyan' if code == current_language else 'text-white/70 hover:text-white' }}">
+                                {{ label }}
+                            </a>
+                            {% endfor %}
+                        </div>
+                    </details>
+
+                    <a href="/contact" class="btn-outline-gradient text-xs font-bold uppercase tracking-[0.1em] text-white px-5 py-3 hover:text-accent-cyan transition-colors duration-300">
+                        {{ _('Связаться с нами') }}
+                    </a>
                 </div>
+
+                <button type="button" id="mobile-menu-toggle" class="md:hidden relative w-8 h-8 flex items-center justify-center text-white" aria-expanded="false" aria-controls="mobile-menu">
+                    <span class="sr-only">{{ _('Меню') }}</span>
+                    <svg id="icon-burger" width="22" height="16" viewBox="0 0 22 16" fill="none"><path d="M0 1H22M0 8H22M0 15H22" stroke="currentColor" stroke-width="1.5"/></svg>
+                    <svg id="icon-close" width="18" height="18" viewBox="0 0 18 18" fill="none" class="hidden"><path d="M1 1L17 17M17 1L1 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                </button>
             </nav>
+
+            <!-- Мобильное меню -->
+            <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-ink">
+                <div class="px-6 py-6 flex flex-col gap-6">
+                    <ul class="flex flex-col gap-1 text-sm font-bold uppercase tracking-[0.1em] text-white/80">
+                        <li><a href="/" class="block py-2.5 hover:text-accent-cyan transition-colors">{{ _('Главная') }}</a></li>
+                        <li><a href="/services" class="block py-2.5 hover:text-accent-cyan transition-colors">{{ _('Услуги') }}</a></li>
+                        <li><a href="/projects" class="block py-2.5 hover:text-accent-cyan transition-colors">{{ _('Проекты') }}</a></li>
+                        <li><a href="/news" class="block py-2.5 hover:text-accent-cyan transition-colors">{{ _('Новости') }}</a></li>
+                        <li><a href="/about" class="block py-2.5 hover:text-accent-cyan transition-colors">{{ _('О компании') }}</a></li>
+                        <li><a href="/contact" class="block py-2.5 hover:text-accent-cyan transition-colors">{{ _('Контакты') }}</a></li>
+                        <li><a href="{{ url_for('views.jobs_page') }}" class="block py-2.5 hover:text-accent-cyan transition-colors">{{ _('Вакансии') }}</a></li>
+                        <li><a href="{{ url_for('views.licenses_page') }}" class="block py-2.5 hover:text-accent-cyan transition-colors">{{ _('Лицензии') }}</a></li>
+                    </ul>
+
+                    <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+                        <span class="text-xs uppercase tracking-[0.1em] text-white/40">{{ _('Язык') }}</span>
+                        {% for code, label in available_languages.items() %}
+                        <a href="{{ url_for('views.set_language', lang_code=code) }}" class="text-xs font-bold uppercase tracking-[0.08em] px-2.5 py-1 border transition-colors {{ 'border-accent-cyan text-accent-cyan' if code == current_language else 'border-white/20 text-white/70' }}">
+                            {{ code.upper() }}
+                        </a>
+                        {% endfor %}
+                    </div>
+
+                    <a href="/contact" class="btn-outline-gradient text-center text-xs font-bold uppercase tracking-[0.1em] text-white px-5 py-3.5">
+                        {{ _('Связаться с нами') }}
+                    </a>
+                </div>
+            </div>
         </header>
     {% endif %}
 
-    <main class="container mx-auto p-4 flex-grow"> 
-      {% block content %} 
+    <main class="flex-grow">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="max-w-6xl mx-auto px-6 pt-6">
+          {% for category, message in messages %}
+          <div class="flex items-center gap-3 border border-white/15 {{ 'border-accent-cyan/40' if category == 'success' else '' }} bg-surface px-5 py-4 text-sm">
+            <span class="w-2 h-2 rounded-full shrink-0 {{ 'bg-accent-cyan' if category == 'success' else 'bg-accent' }}"></span>
+            <span>{{ message }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}
       {% endblock %}
 
-      {% block javascript %} 
+      {% block javascript %}
+        <script>
+          // Мобильное меню: гамбургер открывает/закрывает панель, меняет иконку,
+          // закрывается по Esc и при возврате к десктопной ширине.
+          (function () {
+            var btn = document.getElementById('mobile-menu-toggle');
+            var menu = document.getElementById('mobile-menu');
+            if (!btn || !menu) return;
+            var iconBurger = document.getElementById('icon-burger');
+            var iconClose = document.getElementById('icon-close');
+
+            function closeMenu() {
+              menu.classList.add('hidden');
+              btn.setAttribute('aria-expanded', 'false');
+              iconBurger.classList.remove('hidden');
+              iconClose.classList.add('hidden');
+            }
+            function openMenu() {
+              menu.classList.remove('hidden');
+              btn.setAttribute('aria-expanded', 'true');
+              iconBurger.classList.add('hidden');
+              iconClose.classList.remove('hidden');
+            }
+
+            btn.addEventListener('click', function () {
+              var isOpen = btn.getAttribute('aria-expanded') === 'true';
+              if (isOpen) { closeMenu(); } else { openMenu(); }
+            });
+            document.addEventListener('keydown', function (e) {
+              if (e.key === 'Escape') closeMenu();
+            });
+            var desktopQuery = window.matchMedia('(min-width: 768px)');
+            var onDesktopChange = function (e) { if (e.matches) closeMenu(); };
+            if (desktopQuery.addEventListener) {
+              desktopQuery.addEventListener('change', onDesktopChange);
+            } else if (desktopQuery.addListener) {
+              desktopQuery.addListener(onDesktopChange);
+            }
+          })();
+        </script>
+        <script>
+          // Плавное появление блоков с [data-reveal] при прокрутке до них.
+          (function () {
+            var targets = document.querySelectorAll('[data-reveal]');
+            if (!('IntersectionObserver' in window) || !targets.length) {
+              targets.forEach(function (el) { el.classList.add('is-visible'); });
+              return;
+            }
+            var observer = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('is-visible');
+                  observer.unobserve(entry.target);
+                }
+              });
+            }, { threshold: 0.12, rootMargin: '0px 0px -12% 0px' });
+            targets.forEach(function (el) { observer.observe(el); });
+          })();
+        </script>
         <script src="{{ url_for('static', filename='js/base.js') }}"></script>
         <script src="{{ url_for('static', filename='js/cookie.js') }}"></script>
       {% endblock %}
     </main>
-    
+
     {% if not hide_footer %}
-    <footer class="bg-gray-800 text-white p-4 mt-8">
-        <div class="container mx-auto text-center">
-            © 2024 {{ _('Квант-Ас') }}
+    <footer class="bg-ink mt-16">
+        <div class="h-1 bg-gradient-to-r from-accent to-accent-cyan"></div>
+        <div class="max-w-6xl mx-auto px-6 py-14 grid gap-10 sm:grid-cols-3">
+            <div>
+                <div class="flex items-baseline gap-0.5 font-display text-base font-extrabold mb-4">
+                    <span class="text-white">{{ _('квант-ас') }}</span>
+                </div>
+                <p class="text-sm leading-relaxed text-white/50">
+                    {{ _('Республиканское научно-производственное унитарное предприятие. 40 лет опыта в решении вопросов управления производством.') }}
+                </p>
+            </div>
+            <div>
+                <div class="text-xs font-bold uppercase tracking-[0.14em] text-accent-cyan mb-3">{{ _('Контакты') }}</div>
+                <div class="text-sm leading-loose space-y-1 text-white/80">
+                    <div>220002, {{ _('г. Минск, ул. Старовиленская, 54') }}</div>
+                    <div><a href="tel:+375173799196" class="hover:text-accent-cyan font-mono">+375 (17) 379-91-96</a></div>
+                </div>
+            </div>
+            <div>
+                <div class="text-xs font-bold uppercase tracking-[0.14em] text-accent-cyan mb-3">{{ _('Режим работы') }}</div>
+                <div class="text-sm leading-loose space-y-1 text-white/80 font-mono">
+                    <div>{{ _('Пн–Чт: 8:15–17:30') }}</div>
+                    <div>{{ _('Пт: 8:15–15:45') }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-white/10">
+            <div class="max-w-6xl mx-auto px-6 py-4 text-xs text-white/40">
+                © 2026 {{ _('УП «Квант-АС»') }}
+            </div>
         </div>
     </footer>
     {% endif %}
-  </body> 
+  </body>
 </html>

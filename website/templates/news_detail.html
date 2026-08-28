@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} — {{ _('Квант-АС') }}{% endblock %}
+{% block content %}
+
+<section class="max-w-3xl mx-auto px-6 pt-16 pb-10 md:pt-20">
+    <a href="{{ url_for('views.news_page') }}" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.1em] text-white/50 hover:text-white transition-colors mb-8">
+        ← {{ _('Все новости') }}
+    </a>
+    <div class="text-xs font-mono uppercase tracking-[0.2em] text-accent-cyan mb-4">
+        {{ item.published_at.strftime('%d.%m.%Y') if item.published_at else '' }}
+    </div>
+    <h1 class="font-display text-3xl sm:text-4xl font-light leading-[1.15]" style="text-wrap: balance;">
+        {{ item.title }}
+    </h1>
+</section>
+
+{% if item.cover_image %}
+<section class="max-w-5xl mx-auto px-6 pb-12" data-reveal>
+    <div class="aspect-[16/9] overflow-hidden bg-white/5 border border-white/10">
+        <img src="{{ url_for('static', filename='img/' + item.cover_image) }}" alt="{{ item.title }}" class="w-full h-full object-cover" loading="lazy">
+    </div>
+</section>
+{% endif %}
+
+<section class="max-w-3xl mx-auto px-6 pb-24 md:pb-32" data-reveal>
+    <div class="prose-content text-lg leading-relaxed text-white/85 whitespace-pre-line">{{ item.content }}</div>
+</section>
+
+{% if others %}
+<section class="bg-surface" data-reveal>
+    <div class="max-w-6xl mx-auto px-6 py-20 md:py-28">
+        <div class="mb-14 max-w-xl">
+            <div class="text-xs font-mono uppercase tracking-[0.2em] text-muted mb-3">{{ _('Новости') }}</div>
+            <h2 class="font-display text-2xl md:text-3xl font-light" style="text-wrap: balance;">{{ _('Ещё новости') }}</h2>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-6">
+            {% for other in others %}
+            <a href="{{ url_for('views.news_detail_page', slug=other.slug) }}" class="group border border-white/10 hover:border-accent-cyan transition-colors duration-300 p-6">
+                <div class="text-xs font-mono uppercase tracking-[0.12em] text-accent-cyan mb-2">
+                    {{ other.published_at.strftime('%d.%m.%Y') if other.published_at else '' }}
+                </div>
+                <div class="font-display font-semibold">{{ other.title }}</div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}

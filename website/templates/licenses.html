@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Лицензии — Квант-АС') }}{% endblock %}
+{% block content %}
+
+<section class="max-w-6xl mx-auto px-6 pt-16 pb-12 md:pt-20 md:pb-16">
+    <div class="text-xs font-mono uppercase tracking-[0.2em] text-muted mb-6">
+        {{ _('Лицензии') }}
+    </div>
+    <h1 class="font-display text-4xl sm:text-5xl font-light leading-[1.15] max-w-2xl" style="text-wrap: balance;">
+        {{ _('Разрешительная') }} <span class="text-gradient font-semibold">{{ _('документация') }}</span>
+    </h1>
+    <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+        {{ _('Оригиналы документов — в офисе предприятия, предоставляются по запросу.') }}
+    </p>
+</section>
+
+<section class="max-w-6xl mx-auto px-6 pb-24 md:pb-32" data-reveal>
+    <div class="grid sm:grid-cols-3 gap-px bg-white/10 border border-white/10">
+        <div class="stagger-item bg-ink p-8" style="--stagger-delay: 0s;">
+            <h3 class="font-display font-semibold mb-3">{{ _('Лицензии Госпромнадзора') }}</h3>
+            <p class="text-sm text-white/70 leading-relaxed">
+                {{ _('На виды деятельности, связанные с проектированием и монтажом систем автоматизации промышленных объектов.') }}
+            </p>
+        </div>
+        <div class="stagger-item bg-ink p-8" style="--stagger-delay: 0.08s;">
+            <h3 class="font-display font-semibold mb-3">{{ _('Аттестат соответствия') }}</h3>
+            <p class="text-sm text-white/70 leading-relaxed">
+                {{ _('На право разработки разделов проектной документации для объектов строительства I–IV классов сложности.') }}
+            </p>
+        </div>
+        <div class="stagger-item bg-ink p-8" style="--stagger-delay: 0.16s;">
+            <h3 class="font-display font-semibold mb-3">{{ _('СТБ ISO 9001-2015') }}</h3>
+            <p class="text-sm text-white/70 leading-relaxed">
+                {{ _('Система менеджмента качества предприятия сертифицирована на соответствие стандарту.') }}
+            </p>
+        </div>
+    </div>
+
+    <div class="mt-8 border border-white/10 p-8">
+        <h3 class="font-display font-semibold mb-3">{{ _('Зуботехническая лаборатория') }}</h3>
+        <p class="text-sm text-white/70 leading-relaxed">
+            {{ _('Лицензия Министерства здравоохранения Республики Беларусь № 02040/485, сертификация БелГИСС.') }}
+        </p>
+    </div>
+</section>
+
+{% endblock %}

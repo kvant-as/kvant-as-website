@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }} — {{ _('Квант-АС') }}{% endblock %}
+{% block content %}
+
+<!-- Breadcrumb + header -->
+<section class="max-w-6xl mx-auto px-6 pt-16 pb-10 md:pt-20">
+    <a href="{{ url_for('views.projects_page') }}" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.1em] text-white/50 hover:text-white transition-colors mb-8">
+        <span class="transition-transform duration-300 group-hover:-translate-x-1">←</span> {{ _('Все проекты') }}
+    </a>
+    <div class="text-xs font-mono uppercase tracking-[0.2em] text-accent-cyan mb-4">
+        {{ get_category_label(project.category) }}
+    </div>
+    <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-light leading-[1.15] max-w-3xl" style="text-wrap: balance;">
+        {{ project.name }}
+    </h1>
+    <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+        {{ project.summary }}
+    </p>
+</section>
+
+<!-- Media -->
+{% if project.image or project.video %}
+<section class="max-w-6xl mx-auto px-6 pb-16 md:pb-24" data-reveal>
+    <div class="project-tile group relative aspect-[16/9] overflow-hidden bg-white/5 border border-white/10">
+        {% if project.image %}
+        <img src="{{ url_for('static', filename='img/' + project.image) }}" alt="{{ project.name }}" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+        {% endif %}
+        {% if project.video %}
+        <video src="{{ url_for('static', filename='video/' + project.video) }}" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500" muted loop playsinline preload="none"></video>
+        {% endif %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Description -->
+<section class="max-w-6xl mx-auto px-6 pb-24 md:pb-32" data-reveal>
+    <div class="grid md:grid-cols-3 gap-12">
+        <div class="md:col-span-2">
+            <div class="text-xs font-bold uppercase tracking-[0.14em] text-accent-cyan mb-4">{{ _('Что сделано') }}</div>
+            <p class="text-lg leading-relaxed">{{ project.description }}</p>
+        </div>
+        <div>
+            <div class="text-xs font-bold uppercase tracking-[0.14em] text-accent-cyan mb-4">{{ _('Направление') }}</div>
+            <p class="text-white/80">{{ get_category_label(project.category) }}</p>
+            <div class="mt-8">
+                <a href="{{ url_for('views.contact_page') }}" class="inline-flex items-center gap-2 bg-gradient-to-r from-accent to-accent-cyan hover:opacity-90 text-ink rounded-full px-6 py-3 font-bold text-sm uppercase tracking-[0.06em] transition-opacity duration-300">
+                    {{ _('Обсудить похожий проект') }}
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Other projects in category -->
+{% if others %}
+<section class="bg-surface" data-reveal>
+    <div class="max-w-6xl mx-auto px-6 py-20 md:py-28">
+        <div class="mb-14 max-w-xl">
+            <div class="text-xs font-mono uppercase tracking-[0.2em] text-muted mb-3">{{ get_category_label(project.category) }}</div>
+            <h2 class="font-display text-2xl md:text-3xl font-light" style="text-wrap: balance;">{{ _('Другие проекты в этом направлении') }}</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for other in others %}
+            <a href="{{ url_for('views.project_detail_page', slug=other.slug) }}" class="project-tile group relative aspect-[4/5] overflow-hidden bg-white/5 border border-white/10 hover:border-accent-cyan transition-colors duration-300">
+                {% if other.image %}
+                <img src="{{ url_for('static', filename='img/' + other.image) }}" alt="{{ other.name }}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
+                {% endif %}
+                {% if other.video %}
+                <video src="{{ url_for('static', filename='video/' + other.video) }}" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500" muted loop playsinline preload="none"></video>
+                {% endif %}
+                <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent"></div>
+                <div class="absolute left-0 right-0 bottom-0 p-6">
+                    <span class="text-white font-display font-semibold">{{ other.name }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<script>
+  (function () {
+    document.querySelectorAll('.project-tile').forEach(function (tile) {
+      var video = tile.querySelector('video');
+      if (!video || !video.getAttribute('src')) return;
+      tile.addEventListener('mouseenter', function () {
+        video.currentTime = 0;
+        video.play().catch(function () {});
+      });
+      tile.addEventListener('mouseleave', function () {
+        video.pause();
+      });
+    });
+  })();
+</script>
+
+{% endblock %}

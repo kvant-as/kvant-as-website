@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Вакансии — Квант-АС') }}{% endblock %}
+{% block content %}
+
+<section class="max-w-6xl mx-auto px-6 pt-16 pb-12 md:pt-20 md:pb-16">
+    <div class="text-xs font-mono uppercase tracking-[0.2em] text-muted mb-6">
+        {{ _('Вакансии') }}
+    </div>
+    <h1 class="font-display text-4xl sm:text-5xl font-light leading-[1.15] max-w-2xl" style="text-wrap: balance;">
+        {{ _('Работа в') }} <span class="text-gradient font-semibold">{{ _('«Квант-АС»') }}</span>
+    </h1>
+</section>
+
+<section class="max-w-6xl mx-auto px-6 pb-24 md:pb-32" data-reveal>
+    <div class="border border-white/10 p-10 md:p-14 text-center">
+        <p class="text-lg text-white/80 leading-relaxed max-w-xl mx-auto">
+            {{ _('Сейчас открытых вакансий нет. Если хотите работать с нами — напишите, расскажите о себе, и мы свяжемся, когда появится подходящая позиция.') }}
+        </p>
+        <a href="{{ url_for('views.contact_page') }}" class="mt-8 inline-flex items-center gap-2 bg-gradient-to-r from-accent to-accent-cyan hover:opacity-90 text-ink rounded-full px-7 py-3.5 font-bold text-sm uppercase tracking-[0.06em] transition-opacity duration-300">
+            {{ _('Написать нам') }}
+        </a>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Проекты — Квант-АС') }}{% endblock %}
+{% block content %}
+
+<!-- Header -->
+<section class="max-w-6xl mx-auto px-6 pt-16 pb-12 md:pt-20 md:pb-16">
+    <div class="text-xs font-mono uppercase tracking-[0.2em] text-muted mb-6">
+        {{ _('Проекты') }}
+    </div>
+    <h1 class="font-display text-4xl sm:text-5xl font-light leading-[1.15] max-w-2xl" style="text-wrap: balance;">
+        {{ _('Что мы') }} <span class="text-gradient font-semibold">{{ _('уже сделали') }}</span>
+    </h1>
+    <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+        {{ _('Автоматизация промышленных объектов, зуботехническая лаборатория для стоматологических клиник и наше новое направление — веб-приложения.') }}
+    </p>
+</section>
+
+<!-- Category filter -->
+<section class="max-w-6xl mx-auto px-6 pb-10">
+    <div class="flex flex-wrap gap-x-8 gap-y-3 border-b border-white/10 pb-4" id="category-tabs">
+        <button type="button" data-filter="all" class="category-tab text-xs font-bold uppercase tracking-[0.12em] text-accent-cyan transition-colors">
+            {{ _('Все') }}
+        </button>
+        {% for code, label in categories %}
+        <button type="button" data-filter="{{ code }}" class="category-tab text-xs font-bold uppercase tracking-[0.12em] text-white/50 hover:text-white transition-colors">
+            {{ label }}
+        </button>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Projects grid -->
+<section class="max-w-6xl mx-auto px-6 pb-24 md:pb-32">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
+        {% for project in projects %}
+        <a href="{{ url_for('views.project_detail_page', slug=project.slug) }}"
+           class="project-card group relative aspect-[4/5] overflow-hidden bg-white/5 border border-white/10 hover:border-accent-cyan transition-colors duration-300"
+           data-category="{{ project.category }}">
+            {% if project.image %}
+            <img src="{{ url_for('static', filename='img/' + project.image) }}" alt="{{ project.name }}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
+            {% endif %}
+            {% if project.video %}
+            <video src="{{ url_for('static', filename='video/' + project.video) }}" class="absolute inset-0 w-full h-full object-cover opacity-0 group-hover:opacity-100 transition-opacity duration-500" muted loop playsinline preload="none"></video>
+            {% endif %}
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent"></div>
+            <div class="absolute left-0 right-0 bottom-0 p-6">
+                <div class="text-[11px] font-mono uppercase tracking-[0.14em] text-accent-cyan mb-2">{{ get_category_label(project.category) }}</div>
+                <div class="text-white font-display font-semibold text-lg">{{ project.name }}</div>
+                <div class="mt-2 flex items-center gap-1.5 text-sm text-white/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    {{ _('Подробнее') }} <span class="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    <p id="empty-state" class="hidden text-muted text-center py-16">{{ _('В этой категории пока нет опубликованных проектов.') }}</p>
+</section>
+
+<script>
+  (function () {
+    var tabs = document.querySelectorAll('.category-tab');
+    var cards = document.querySelectorAll('.project-card');
+    var emptyState = document.getElementById('empty-state');
+
+    function setActive(filter) {
+      tabs.forEach(function (tab) {
+        var isActive = tab.getAttribute('data-filter') === filter;
+        tab.classList.toggle('text-accent-cyan', isActive);
+        tab.classList.toggle('text-white/50', !isActive);
+      });
+      var visibleCount = 0;
+      cards.forEach(function (card) {
+        var show = filter === 'all' || card.getAttribute('data-category') === filter;
+        card.classList.toggle('hidden', !show);
+        if (show) visibleCount++;
+      });
+      emptyState.classList.toggle('hidden', visibleCount !== 0);
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        setActive(tab.getAttribute('data-filter'));
+        var url = new URL(window.location);
+        if (tab.getAttribute('data-filter') === 'all') {
+          url.searchParams.delete('category');
+        } else {
+          url.searchParams.set('category', tab.getAttribute('data-filter'));
+        }
+        window.history.replaceState({}, '', url);
+      });
+    });
+
+    // Открыли ссылку вида /projects?category=asu — сразу показываем нужную категорию.
+    var requested = new URLSearchParams(window.location.search).get('category');
+    var known = Array.prototype.some.call(tabs, function (t) { return t.getAttribute('data-filter') === requested; });
+    setActive(known ? requested : 'all');
+  })();
+</script>
+
+{% endblock %}

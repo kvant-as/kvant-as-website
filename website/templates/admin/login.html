@@ -1,0 +1,32 @@
+{% extends "admin/base.html" %}
+{% block title %}Вход — Админка{% endblock %}
+{% block content %}
+<section class="max-w-sm mx-auto px-6 py-24">
+    <div class="flex items-baseline gap-0.5 font-display text-xl font-extrabold tracking-tight mb-10">
+        <span class="text-white/40 font-mono">&lt;</span>
+        <span>квант-ас</span>
+        <span class="text-white/40 font-mono">&gt;</span>
+        <span class="ml-1.5 text-xs font-mono uppercase tracking-[0.1em] text-accent-cyan">admin</span>
+    </div>
+
+    <form method="POST" class="space-y-6" novalidate>
+        {{ form.hidden_tag() }}
+
+        <div>
+            <label class="block text-xs font-bold uppercase tracking-[0.1em] text-white/50 mb-2">{{ form.email.label.text }}</label>
+            {{ form.email(class_="w-full bg-transparent border-0 border-b border-white/20 focus:border-accent-cyan outline-none py-2 text-lg transition-colors", autofocus=true) }}
+            {% for error in form.email.errors %}<p class="mt-1.5 text-xs text-red-400">{{ error }}</p>{% endfor %}
+        </div>
+
+        <div>
+            <label class="block text-xs font-bold uppercase tracking-[0.1em] text-white/50 mb-2">{{ form.password.label.text }}</label>
+            {{ form.password(class_="w-full bg-transparent border-0 border-b border-white/20 focus:border-accent-cyan outline-none py-2 text-lg transition-colors") }}
+            {% for error in form.password.errors %}<p class="mt-1.5 text-xs text-red-400">{{ error }}</p>{% endfor %}
+        </div>
+
+        <button type="submit" class="w-full bg-gradient-to-r from-accent to-accent-cyan hover:opacity-90 text-ink rounded-full px-6 py-3.5 font-bold text-sm uppercase tracking-[0.06em] transition-opacity duration-300">
+            Войти
+        </button>
+    </form>
+</section>
+{% endblock %}

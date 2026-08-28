@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Контакты — Квант-АС') }}{% endblock %}
+{% block content %}
+
+<!-- Header -->
+<section class="max-w-6xl mx-auto px-6 pt-16 pb-12 md:pt-20 md:pb-16">
+    <div class="text-xs font-mono uppercase tracking-[0.2em] text-muted mb-6">
+        {{ _('Контакты') }}
+    </div>
+    <h1 class="font-display text-4xl sm:text-5xl font-light leading-[1.15] max-w-2xl" style="text-wrap: balance;">
+        {{ _('Свяжитесь') }} <span class="text-gradient font-semibold">{{ _('с нами') }}</span>
+    </h1>
+    <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+        {{ _('Расскажите о задаче — подберём решение для производства или клиники и свяжемся с вами.') }}
+    </p>
+</section>
+
+<!-- Info + Form -->
+<section class="max-w-6xl mx-auto px-6 pb-24 md:pb-32">
+    <div class="grid lg:grid-cols-2 gap-px bg-white/10 border border-white/10">
+
+        <!-- Contact info -->
+        <div class="bg-ink p-8 md:p-12">
+            <div class="text-xs font-bold uppercase tracking-[0.14em] text-accent-cyan mb-6">{{ _('Реквизиты') }}</div>
+
+            <dl class="space-y-8">
+                <div>
+                    <dt class="text-sm text-muted mb-1">{{ _('Адрес') }}</dt>
+                    <dd class="text-lg">220002, {{ _('г. Минск, ул. Старовиленская, 54') }}</dd>
+                </div>
+                <div>
+                    <dt class="text-sm text-muted mb-1">{{ _('Телефон') }}</dt>
+                    <dd class="text-lg"><a href="tel:+375173799196" class="font-mono hover:text-accent-cyan transition-colors">+375 (17) 379-91-96</a></dd>
+                </div>
+                <div>
+                    <dt class="text-sm text-muted mb-1">{{ _('Email') }}</dt>
+                    <dd class="text-lg"><a href="mailto:info@kvant-as.by" class="font-mono hover:text-accent-cyan transition-colors">info@kvant-as.by</a></dd>
+                </div>
+                <div>
+                    <dt class="text-sm text-muted mb-1">{{ _('Режим работы') }}</dt>
+                    <dd class="text-lg font-mono space-y-1">
+                        <div>{{ _('Пн–Чт: 8:15–17:30') }}</div>
+                        <div>{{ _('Пт: 8:15–15:45') }}</div>
+                    </dd>
+                </div>
+                <div>
+                    <dt class="text-sm text-muted mb-1">{{ _('Предприятие') }}</dt>
+                    <dd class="text-lg leading-relaxed">{{ _('Республиканское научно-производственное унитарное предприятие «Квант-АС»') }}</dd>
+                </div>
+                <div>
+                    <dt class="text-sm text-muted mb-1">{{ _('Вышестоящая организация') }}</dt>
+                    <dd class="text-base leading-relaxed">{{ _('Департамент по энергоэффективности Государственного комитета по стандартизации Республики Беларусь') }}</dd>
+                </div>
+            </dl>
+        </div>
+
+        <!-- Form -->
+        <div class="bg-ink p-8 md:p-12">
+            <div class="text-xs font-bold uppercase tracking-[0.14em] text-accent-cyan mb-6">{{ _('Оставить заявку') }}</div>
+
+            <form method="POST" action="{{ url_for('views.contact_page') }}" class="space-y-8" novalidate>
+                {{ form.hidden_tag() }}
+
+                <div>
+                    {{ form.name(class_="peer w-full bg-transparent border-0 border-b border-white/20 focus:border-accent-cyan outline-none py-2 text-lg placeholder-white/30 transition-colors", placeholder=_('Ваше имя')) }}
+                    {% for error in form.name.errors %}
+                    <p class="mt-1.5 text-xs text-red-400">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <div>
+                    {{ form.contact(class_="peer w-full bg-transparent border-0 border-b border-white/20 focus:border-accent-cyan outline-none py-2 text-lg placeholder-white/30 transition-colors", placeholder=_('Телефон или email')) }}
+                    {% for error in form.contact.errors %}
+                    <p class="mt-1.5 text-xs text-red-400">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <div>
+                    {{ form.message(class_="peer w-full bg-transparent border-0 border-b border-white/20 focus:border-accent-cyan outline-none py-2 text-lg placeholder-white/30 transition-colors resize-none", rows="3", placeholder=_('Коротко о задаче')) }}
+                    {% for error in form.message.errors %}
+                    <p class="mt-1.5 text-xs text-red-400">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="inline-flex items-center gap-2 bg-gradient-to-r from-accent to-accent-cyan hover:opacity-90 text-ink rounded-full px-7 py-3.5 font-bold text-sm uppercase tracking-[0.06em] transition-opacity duration-300">
+                    {{ _('Отправить') }}
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Контакты по направлениям -->
+<section class="bg-surface" data-reveal>
+    <div class="max-w-6xl mx-auto px-6 py-20 md:py-28">
+        <div class="mb-14 max-w-xl">
+            <div class="text-xs font-mono uppercase tracking-[0.2em] text-muted mb-3">{{ _('Направления') }}</div>
+            <h2 class="font-display text-3xl md:text-4xl font-light" style="text-wrap: balance;">{{ _('С кем связаться по конкретному вопросу') }}</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-px bg-white/10 border border-white/10">
+            <div class="stagger-item bg-surface p-8" style="--stagger-delay: 0s;">
+                <h3 class="font-display font-semibold mb-1">{{ _('Зуботехническая лаборатория') }}</h3>
+                <p class="text-sm text-muted mb-4">{{ _('Шестакова Елена Григорьевна, заведующая') }}</p>
+                <a href="tel:+375172552468" class="block font-mono text-sm hover:text-accent-cyan transition-colors">+375 (17) 255-24-68</a>
+                <p class="mt-2 text-sm text-muted">{{ _('email уточняется') }}</p>
+            </div>
+            <div class="stagger-item bg-surface p-8" style="--stagger-delay: 0.08s;">
+                <h3 class="font-display font-semibold mb-1">{{ _('Контакты для СМИ') }}</h3>
+                <p class="text-sm text-muted mb-4">{{ _('Санников Вячеслав Степанович, начальник отдела разработки информационных систем') }}</p>
+                <a href="tel:+375173650433" class="block font-mono text-sm hover:text-accent-cyan transition-colors">+375 (17) 365-04-33</a>
+                <a href="mailto:info@kvant-as.by" class="block font-mono text-sm hover:text-accent-cyan transition-colors mt-1">info@kvant-as.by</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Приём граждан -->
+<section class="max-w-6xl mx-auto px-6 py-20 md:py-28" data-reveal>
+    <div class="mb-14 max-w-xl">
+        <div class="text-xs font-mono uppercase tracking-[0.2em] text-muted mb-3">{{ _('Приём граждан') }}</div>
+        <h2 class="font-display text-3xl md:text-4xl font-light" style="text-wrap: balance;">{{ _('График личного приёма руководством') }}</h2>
+    </div>
+
+    <div class="border border-white/10 divide-y divide-white/10">
+        <div class="p-6 flex flex-wrap justify-between gap-2">
+            <span class="font-semibold">{{ _('Директор — Шнитовский Ф. Е.') }}</span>
+            <span class="text-muted font-mono text-sm">{{ _('1-я среда месяца, 17:00–18:00') }}</span>
+        </div>
+        <div class="p-6 flex flex-wrap justify-between gap-2">
+            <span class="font-semibold">{{ _('Первый заместитель директора — Жур А. Р.') }}</span>
+            <span class="text-muted font-mono text-sm">{{ _('3-я среда месяца, 17:00–18:00') }}</span>
+        </div>
+        <div class="p-6 flex flex-wrap justify-between gap-2">
+            <span class="font-semibold">{{ _('Заместитель директора — Акулич Т. Г.') }}</span>
+            <span class="text-muted font-mono text-sm">{{ _('2-я среда месяца, 17:00–18:00') }}</span>
+        </div>
+    </div>
+    <p class="mt-6 text-sm text-muted">
+        {{ _('Письменные обращения можно подать через государственную систему') }}
+        <a href="https://xn--80abnmycp7evc.xn--90ais/" target="_blank" rel="noopener" class="text-accent-cyan hover:underline">обращения.бел</a>.
+    </p>
+</section>
+
+<!-- Карта проезда -->
+<section class="bg-surface" data-reveal>
+    <div class="max-w-6xl mx-auto px-6 py-20 md:py-28">
+        <div class="mb-10 max-w-xl">
+            <div class="text-xs font-mono uppercase tracking-[0.2em] text-muted mb-3">{{ _('Как добраться') }}</div>
+            <h2 class="font-display text-3xl md:text-4xl font-light" style="text-wrap: balance;">{{ _('Карта проезда') }}</h2>
+            <p class="mt-4 text-lg text-muted">220002, {{ _('г. Минск, ул. Старовиленская, 54') }}</p>
+        </div>
+        <a href="https://yandex.by/maps/?text=Минск, улица Старовиленская, 54" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-white/20 hover:border-accent-cyan px-6 py-3 font-bold text-sm uppercase tracking-[0.04em] transition-colors duration-300">
+            {{ _('Открыть на Яндекс.Картах') }} →
+        </a>
+    </div>
+</section>
+
+{% endblock %}

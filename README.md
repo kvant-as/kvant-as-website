@@ -1,1 +1,124 @@
-# kvant-as-website
+# Квант-АС — сайт предприятия
+
+Корпоративный сайт УП «Квант-АС»: витрина услуг (автоматизированные системы
+управления, зуботехническая лаборатория, веб-приложения), каталог проектов,
+новости и админ-панель для их редактирования. Flask + PostgreSQL, с русской
+и английской локализацией.
+
+## Стек технологий
+
+- **Backend:** Python, Flask, Flask-SQLAlchemy, Flask-Migrate (Alembic), Flask-Login, Flask-WTF, Flask-Babel, Flask-Bcrypt
+- **База данных:** PostgreSQL 17
+- **Frontend:** Jinja2-шаблоны, Tailwind CSS (через CDN, без сборки)
+- **Локализация:** Flask-Babel / GNU gettext (`.po`/`.mo`)
+
+## Возможности
+
+- Публичный сайт: главная, услуги, каталог проектов с фильтром по категориям
+  и детальными страницами, новости, о компании, контакты (с формой заявки),
+  вакансии, лицензии
+- Переключение языка (русский / английский), с заделом на добавление новых
+- Админ-панель (`/admin`) с авторизацией: CRUD для новостей и проектов,
+  загрузка изображений/видео, просмотр заявок с сайта
+- Все тексты обёрнуты в переводимые строки — новый контент сразу готов
+  к локализации
+
+## Структура проекта
+
+```
+main.py                     # точка входа (flask run / python main.py)
+website/
+  __init__.py                # фабрика приложения, конфигурация, регистрация blueprint'ов
+  cli.py                      # кастомные команды: create-admin, seed-projects
+  database.py                  # инициализация БД (db.create_all() + лог схемы)
+  models.py                    # ORM-модели: User, News, Project, ContactMessage, Post
+  forms.py                     # WTForms-формы (контакты, вход, новости, проекты)
+  languages.py                 # список языков сайта
+  projects_data.py             # категории проектов (см. DESIGN.md)
+  seed_projects.py             # данные для первичного заполнения каталога проектов
+  uploads.py                   # сохранение загруженных файлов в static/*/uploads/
+  logs.py                      # цветное консольное логирование
+  routes/
+    views.py                    # публичные маршруты
+    admin.py                    # маршруты админ-панели
+  templates/                   # Jinja2-шаблоны (публичные + templates/admin/)
+  translations/                # .po/.mo каталоги переводов
+  static/                      # css/js/img/video, включая img/uploads и video/uploads
+DESIGN.md                    # дизайн-система сайта: цвета, типографика, паттерны
+babel.cfg                    # конфиг извлечения строк для pybabel
+```
+
+## Установка и запуск
+
+### 1. Окружение
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+### 2. База данных
+
+Нужен запущенный **PostgreSQL 17** с базой `kvatas` и пользователем `kyrator`,
+имеющим права на неё.
+
+Скопируй `website/.env.example` в `website/.env` и заполни:
+
+```
+PORT=5000
+SECRET_KEY=<случайная строка>
+
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=kvatas
+DB_USER=kyrator
+DB_PASSWORD=<пароль>
+```
+
+### 3. Запуск
+
+```powershell
+python main.py
+```
+
+При первом запуске приложение само создаст все таблицы (`db.create_all()`
+в `website/database.py`). Дальше:
+
+```powershell
+flask --app main.py create-admin      # заводит администратора для /admin
+flask --app main.py seed-projects     # первичное заполнение каталога проектов (один раз)
+```
+
+`create-admin` спрашивает username, email и пароль в интерактивном терминале
+(пароль вводится скрыто) — команду нельзя запускать через пайп или скрипт.
+
+Сайт — `http://localhost:5000`, админ-панель — `http://localhost:5000/admin`.
+
+## Локализация
+
+Список языков — `website/languages.py`. Новый текст в шаблонах оборачивай в
+`{{ _('...') }}`, в Python-коде (например, в формах) — `_l('...')` из
+`flask_babel.lazy_gettext` (обычный `_()` там не сработает).
+
+Обновление переводов:
+
+```powershell
+pybabel extract -F babel.cfg -k _l -o messages.pot .
+pybabel update -i messages.pot -d website/translations -l en
+# перевести новые строки в website/translations/en/LC_MESSAGES/messages.po
+pybabel compile -d website/translations
+```
+
+Как добавить язык — см. раздел «Языки сайта» в `DESIGN.md`.
+
+## Дизайн-система
+
+Токены цвета/типографики, layout-паттерны и обоснования дизайнерских решений
+описаны в [DESIGN.md](DESIGN.md) — начинай оттуда перед тем, как добавлять
+новую страницу или компонент.
+
+## Логирование
+
+Консольный вывод цветной (уровень, файл, трейс исключений). Запись в файл
+временно отключена флагом `ENABLE_FILE_LOGGING` в `website/logs.py`.

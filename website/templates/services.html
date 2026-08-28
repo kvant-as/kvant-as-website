@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Услуги — Квант-АС') }}{% endblock %}
+{% block content %}
+
+<!-- Header -->
+<section class="max-w-6xl mx-auto px-6 pt-16 pb-12 md:pt-20 md:pb-16">
+    <div class="text-xs font-mono uppercase tracking-[0.2em] text-muted mb-6">
+        {{ _('Услуги') }}
+    </div>
+    <h1 class="font-display text-4xl sm:text-5xl font-light leading-[1.15] max-w-2xl" style="text-wrap: balance;">
+        {{ _('Три направления') }} <span class="text-gradient font-semibold">{{ _('одной команды') }}</span>
+    </h1>
+    <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+        {{ _('Промышленная автоматизация с сорокалетней историей, зуботехническая лаборатория для стоматологических клиник и новое направление — веб-приложения.') }}
+    </p>
+</section>
+
+<!-- ASU -->
+<section class="max-w-6xl mx-auto px-6 py-16 md:py-20" data-reveal>
+    <div class="grid md:grid-cols-3 gap-12 mb-12">
+        <div>
+            <div class="text-xs font-mono uppercase tracking-[0.2em] text-accent-cyan mb-3">{{ _('Направление 01') }}</div>
+            <h2 class="font-display text-2xl md:text-3xl font-light" style="text-wrap: balance;">{{ _('Автоматизированные системы управления') }}</h2>
+        </div>
+        <div class="md:col-span-2">
+            <p class="text-lg leading-relaxed text-white/80 mb-4">
+                {{ _('Автоматизация технологических процессов повышает эффективность производства, экономичность и безопасность труда. Работаем с оборудованием Rockwell Automation, Siemens, Omron и Schneider Electric.') }}
+            </p>
+            <a href="{{ url_for('views.projects_page') }}?category=asu" class="group/link inline-flex items-center gap-1.5 text-sm font-bold text-accent-cyan">
+                {{ _('Смотреть проекты АСУ ТП') }}
+                <span class="transition-transform duration-300 group-hover/link:translate-x-1">→</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-px bg-white/10 border border-white/10">
+        <div class="stagger-item bg-ink p-8" style="--stagger-delay: 0s;">
+            <h3 class="font-display font-semibold mb-3">{{ _('Разработка проекта АСУ ИТС') }}</h3>
+            <p class="text-sm text-white/70 leading-relaxed">
+                {{ _('Техническое задание и проект автоматизации технологических процессов и инженерных систем объекта — вентиляции, кондиционирования, отопления, холодоснабжения, освещения. Изготовление шкафов автоматики и диспетчеризации, поставка программно-технического комплекса, пусконаладка, обучение персонала, ввод в эксплуатацию, гарантийное и постгарантийное обслуживание, консультации.') }}
+            </p>
+        </div>
+        <div class="stagger-item bg-ink p-8" style="--stagger-delay: 0.08s;">
+            <h3 class="font-display font-semibold mb-3">{{ _('Пусконаладочные работы') }}</h3>
+            <p class="text-sm text-white/70 leading-relaxed">
+                {{ _('Финальный этап создания АСУ, от которого зависит эффективность и стабильность работы всей системы — поэтому доверяем его только высококвалифицированным инженерам. Выполняем в согласованные сроки, после сдачи системы сопровождаем её на всём сроке эксплуатации.') }}
+            </p>
+        </div>
+        <div class="stagger-item bg-ink p-8" style="--stagger-delay: 0.16s;">
+            <h3 class="font-display font-semibold mb-3">{{ _('Разработка информационных систем') }}</h3>
+            <p class="text-sm text-white/70 leading-relaxed">
+                {{ _('Создаём и развиваем автоматизированные информационные системы: от систем управления производством (АСУП) до учётных и отчётных. Среди внедрённых — АСУ Государственного хранилища драгоценных металлов и драгоценных камней Республики Беларусь и интегрированная система Департамента по энергоэффективности Госстандарта. Автоматизируем сбор статистической отчётности по энергосбережению с применением инфраструктуры электронной цифровой подписи.') }}
+            </p>
+        </div>
+        <div class="stagger-item bg-ink p-8" style="--stagger-delay: 0.24s;">
+            <h3 class="font-display font-semibold mb-3">{{ _('Изготовление шкафов автоматики') }}</h3>
+            <p class="text-sm text-white/70 leading-relaxed">
+                {{ _('Шкафы АСУ — для крупных производств, общественных зданий, гипермаркетов, жилых комплексов и коттеджей. Минимальный заказ — одна единица, собственное программное обеспечение, компоненты разных производителей под нужный баланс цены и функциональности. Автоматизация теплоузлов, вентиляции и микроклимата, освещения, мониторинг оборудования по датчикам, рабочие места диспетчера. Гарантия — 24 месяца с момента поставки.') }}
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Dental lab -->
+<section class="bg-surface" data-reveal>
+    <div class="max-w-6xl mx-auto px-6 py-16 md:py-20">
+        <div class="grid md:grid-cols-3 gap-12 mb-12">
+            <div>
+                <div class="text-xs font-mono uppercase tracking-[0.2em] text-accent-cyan mb-3">{{ _('Направление 02') }}</div>
+                <h2 class="font-display text-2xl md:text-3xl font-light" style="text-wrap: balance;">{{ _('Зуботехническая лаборатория') }}</h2>
+            </div>
+            <div class="md:col-span-2">
+                <p class="text-lg leading-relaxed text-white/80 mb-4">
+                    {{ _('Металлокерамическая зуботехническая лаборатория для стоматологических поликлиник и кабинетов — более 25 лет опыта, лицензия Минздрава Республики Беларусь № 02040/485, сертификация БелГИСС.') }}
+                </p>
+                <a href="{{ url_for('views.projects_page') }}?category=dental" class="group/link inline-flex items-center gap-1.5 text-sm font-bold text-accent-cyan">
+                    {{ _('Смотреть проекты для клиник') }}
+                    <span class="transition-transform duration-300 group-hover/link:translate-x-1">→</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-px bg-white/10 border border-white/10">
+            <div class="stagger-item bg-surface p-8" style="--stagger-delay: 0s;">
+                <h3 class="font-display font-semibold mb-3">{{ _('Литьё каркасов и протезов') }}</h3>
+                <p class="text-sm text-white/70 leading-relaxed">
+                    {{ _('Каркасы металлокерамических и цельнолитых протезов, вкладки — на материалах Heranium NA, Heranium P, Interdent.') }}
+                </p>
+            </div>
+            <div class="stagger-item bg-surface p-8" style="--stagger-delay: 0.08s;">
+                <h3 class="font-display font-semibold mb-3">{{ _('Бюгельное протезирование') }}</h3>
+                <p class="text-sm text-white/70 leading-relaxed">
+                    {{ _('Литьё бюгельных протезов на огнеупорных и гипсовых моделях.') }}
+                </p>
+            </div>
+            <div class="stagger-item bg-surface p-8" style="--stagger-delay: 0.16s;">
+                <h3 class="font-display font-semibold mb-3">{{ _('Термопрессование') }}</h3>
+                <p class="text-sm text-white/70 leading-relaxed">
+                    {{ _('Каркасы, кламмеры, базисы и полные протезы из ацеталовых смол и других полимерных материалов — TSM-Acetal, T-Cristal, Basic Elast, Acron.') }}
+                </p>
+            </div>
+            <div class="stagger-item bg-surface p-8" style="--stagger-delay: 0.24s;">
+                <h3 class="font-display font-semibold mb-3">{{ _('Цифровое моделирование') }}</h3>
+                <p class="text-sm text-white/70 leading-relaxed">
+                    {{ _('Компьютерное моделирование протезов сканером Medit T150 в Exocad и Partial CAD, 3D-печать на Formlabs Form 3B.') }}
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Web apps — new direction -->
+<section class="max-w-6xl mx-auto px-6 py-16 md:py-20" data-reveal>
+    <div class="grid md:grid-cols-3 gap-12">
+        <div>
+            <div class="text-xs font-mono uppercase tracking-[0.2em] text-accent-cyan mb-3">{{ _('Направление 03') }}</div>
+            <h2 class="font-display text-2xl md:text-3xl font-light" style="text-wrap: balance;">{{ _('Веб-приложения') }}</h2>
+            <span class="inline-block mt-4 text-[11px] font-bold uppercase tracking-[0.1em] text-ink bg-gradient-to-r from-accent to-accent-cyan px-3 py-1">{{ _('Новое направление') }}</span>
+        </div>
+        <div class="md:col-span-2">
+            <p class="text-lg leading-relaxed text-white/80 mb-8">
+                {{ _('Расширяем инженерную экспертизу на веб: сайты и внутренние системы для промышленных и медицинских заказчиков — от витрины до панели диспетчеризации.') }}
+            </p>
+            <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-3 text-sm mb-8">
+                <li class="flex gap-3"><span class="w-1.5 h-1.5 mt-2 shrink-0 bg-accent"></span><span>{{ _('Корпоративные сайты и витрины') }}</span></li>
+                <li class="flex gap-3"><span class="w-1.5 h-1.5 mt-2 shrink-0 bg-accent"></span><span>{{ _('Внутренние системы учёта и заявок') }}</span></li>
+                <li class="flex gap-3"><span class="w-1.5 h-1.5 mt-2 shrink-0 bg-accent"></span><span>{{ _('Интерфейсы для диспетчеризации АСУ ТП') }}</span></li>
+                <li class="flex gap-3"><span class="w-1.5 h-1.5 mt-2 shrink-0 bg-accent"></span><span>{{ _('Поддержка и развитие после запуска') }}</span></li>
+            </ul>
+            <a href="{{ url_for('views.projects_page') }}?category=webapps" class="group/link inline-flex items-center gap-1.5 text-sm font-bold text-accent-cyan">
+                {{ _('Смотреть веб-проекты') }}
+                <span class="transition-transform duration-300 group-hover/link:translate-x-1">→</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="bg-gradient-to-br from-accent to-accent-cyan text-ink" data-reveal>
+    <div class="max-w-6xl mx-auto px-6 py-20 md:py-28 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+        <div class="max-w-lg">
+            <div class="text-xs font-bold uppercase tracking-[0.2em] mb-4">{{ _('Заявка') }}</div>
+            <h2 class="font-display text-3xl md:text-4xl font-semibold mb-4" style="text-wrap: balance;">{{ _('Готовы обсудить ваш объект?') }}</h2>
+            <p class="text-ink/70 leading-relaxed">{{ _('Расскажите о задаче — подберём решение для производства или клиники и рассчитаем стоимость.') }}</p>
+        </div>
+        <div class="flex flex-col gap-3 text-sm">
+            <a href="tel:+375173799196" class="inline-flex items-center justify-center gap-2 bg-ink hover:bg-ink/80 text-white rounded-full px-6 py-3 font-bold uppercase tracking-[0.04em] transition-colors duration-300 font-mono">
+                +375 (17) 379-91-96
+            </a>
+            <a href="/contact" class="inline-flex items-center justify-center gap-2 border border-ink/40 hover:border-ink text-ink rounded-full px-6 py-3 font-bold uppercase tracking-[0.04em] transition-colors duration-300">
+                {{ _('Форма заявки') }}
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

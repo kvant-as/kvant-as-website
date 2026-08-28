@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ _('Новости — Квант-АС') }}{% endblock %}
+{% block content %}
+
+<section class="max-w-6xl mx-auto px-6 pt-16 pb-12 md:pt-20 md:pb-16">
+    <div class="text-xs font-mono uppercase tracking-[0.2em] text-muted mb-6">
+        {{ _('Новости') }}
+    </div>
+    <h1 class="font-display text-4xl sm:text-5xl font-light leading-[1.15] max-w-2xl" style="text-wrap: balance;">
+        {{ _('Что происходит') }} <span class="text-gradient font-semibold">{{ _('в компании') }}</span>
+    </h1>
+</section>
+
+<section class="max-w-6xl mx-auto px-6 pb-24 md:pb-32">
+    {% if items %}
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for item in items %}
+        <a href="{{ url_for('views.news_detail_page', slug=item.slug) }}" class="group border border-white/10 hover:border-accent-cyan transition-colors duration-300 flex flex-col">
+            <div class="aspect-[16/9] overflow-hidden bg-white/5">
+                {% if item.cover_image %}
+                <img src="{{ url_for('static', filename='img/' + item.cover_image) }}" alt="{{ item.title }}" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" loading="lazy">
+                {% endif %}
+            </div>
+            <div class="p-6 flex-grow flex flex-col">
+                <div class="text-xs font-mono uppercase tracking-[0.12em] text-accent-cyan mb-3">
+                    {{ item.published_at.strftime('%d.%m.%Y') if item.published_at else '' }}
+                </div>
+                <h2 class="font-display font-semibold text-lg mb-2">{{ item.title }}</h2>
+                {% if item.excerpt %}
+                <p class="text-sm text-muted leading-relaxed">{{ item.excerpt }}</p>
+                {% endif %}
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted">{{ _('Новостей пока нет — загляните позже.') }}</p>
+    {% endif %}
+</section>
+
+{% endblock %}

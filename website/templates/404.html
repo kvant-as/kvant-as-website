@@ -1,6 +1,22 @@
 {% extends "base.html" %}
-{% block title %}{{ _('Страница не найдена')}}{% endblock %}
+{% block title %}{{ _('Страница не найдена — Квант-АС') }}{% endblock %}
 {% block content %}
 
+<section class="min-h-screen flex flex-col items-center justify-center text-center px-6">
+    <a href="/" class="absolute top-8 left-8 flex items-baseline gap-0.5 font-display text-lg font-extrabold tracking-tight">
+        <span class="text-white/40 font-mono">&lt;</span>
+        <span class="text-white">{{ _('квант-ас') }}</span>
+        <span class="text-white/40 font-mono">&gt;</span>
+    </a>
+
+    <div class="text-xs font-mono uppercase tracking-[0.2em] text-muted mb-6">{{ _('Ошибка 404') }}</div>
+    <div class="font-display text-gradient text-[6rem] sm:text-[8rem] font-light leading-none">404</div>
+    <p class="mt-6 max-w-sm text-lg text-muted leading-relaxed">
+        {{ _('Такой страницы нет — возможно, она была перемещена или адрес указан неверно.') }}
+    </p>
+    <a href="/" class="mt-10 inline-flex items-center gap-2 bg-gradient-to-r from-accent to-accent-cyan hover:opacity-90 text-ink rounded-full px-7 py-3.5 font-bold text-sm uppercase tracking-[0.06em] transition-opacity duration-300">
+        {{ _('На главную') }}
+    </a>
+</section>
 
 {% endblock %}

@@ -37,6 +37,7 @@ class ContactMessage(db.Model):
     name = db.Column(db.String(120), nullable=False)
     contact = db.Column(db.String(200), nullable=False)  # телефон или email — как оставил заявитель
     message = db.Column(db.Text)
+    is_reviewed = db.Column(db.Boolean, default=False, nullable=False)
     created_at = db.Column(db.DateTime, default=TimeByMinsk)
 
     def __repr__(self):
@@ -78,3 +79,16 @@ class Project(db.Model):
 
     def __repr__(self):
         return f'<Project {self.slug!r}>'
+
+
+class Vacancy(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(200), nullable=False)
+    description = db.Column(db.Text)
+    is_active = db.Column(db.Boolean, default=True, nullable=False)
+    sort_order = db.Column(db.Integer, default=0, nullable=False)
+    created_at = db.Column(db.DateTime, default=TimeByMinsk)
+    updated_at = db.Column(db.DateTime, default=TimeByMinsk, onupdate=TimeByMinsk)
+
+    def __repr__(self):
+        return f'<Vacancy {self.title!r}>'

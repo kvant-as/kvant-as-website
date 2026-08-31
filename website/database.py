@@ -4,7 +4,7 @@ from sqlalchemy import inspect
 def init_database(app):
     with app.app_context():
         try:
-            from .models import User, Post, ContactMessage, News, Project
+            from .models import User, Post, ContactMessage, News, Project, Vacancy
 
             from website import db
             db.create_all()

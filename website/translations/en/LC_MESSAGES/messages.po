@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-08-28 13:43+0300\n"
+"POT-Creation-Date: 2026-08-31 10:58+0300\n"
 "PO-Revision-Date: 2026-08-28 10:02+0300\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -122,23 +122,31 @@ msgstr "MP4 or WebM video only."
 msgid "Показывать на главной"
 msgstr "Show on homepage"
 
-#: website/forms.py:71
+#: website/forms.py:71 website/forms.py:78
 msgid "Порядок сортировки"
 msgstr "Sort order"
+
+#: website/forms.py:75
+msgid "Должность"
+msgstr "Job Title"
+
+#: website/forms.py:76
+msgid "Описание вакансии"
+msgstr "Job Description"
+
+#: website/forms.py:77
+msgid "Показывать на сайте"
+msgstr "Show on the website"
 
 #: website/projects_data.py:9
 msgid "АСУ ТП"
 msgstr "Process Control Systems"
 
 #: website/projects_data.py:10
-msgid "Шкафы автоматики"
-msgstr "Automation Cabinets"
-
-#: website/projects_data.py:11
 msgid "Стоматология"
 msgstr "Dental"
 
-#: website/projects_data.py:12 website/templates/services.html:117
+#: website/projects_data.py:11
 msgid "Веб-приложения"
 msgstr "Web Applications"
 
@@ -146,8 +154,8 @@ msgstr "Web Applications"
 msgid "Страница не найдена — Квант-АС"
 msgstr "Page Not Found — Kvant-AS"
 
-#: website/templates/404.html:8 website/templates/base.html:142
-#: website/templates/base.html:315
+#: website/templates/404.html:8 website/templates/base.html:223
+#: website/templates/base.html:396
 msgid "квант-ас"
 msgstr "kvant-as"
 
@@ -167,8 +175,8 @@ msgstr "Back to home"
 msgid "О компании — Квант-АС"
 msgstr "About — Kvant-AS"
 
-#: website/templates/about.html:8 website/templates/base.html:150
-#: website/templates/base.html:205
+#: website/templates/about.html:8 website/templates/base.html:231
+#: website/templates/base.html:286
 msgid "О компании"
 msgstr "About"
 
@@ -243,7 +251,7 @@ msgstr "Who's responsible"
 msgid "Фёдор Шнитовский"
 msgstr "Fyodor Shnitovskiy"
 
-#: website/templates/about.html:82
+#: website/templates/about.html:82 website/templates/about.html:112
 msgid "Директор"
 msgstr "Director"
 
@@ -263,104 +271,148 @@ msgstr "Tamara Akulich"
 msgid "Заместитель директора по экономике — главный бухгалтер"
 msgstr "Deputy Director for Economic Affairs — Chief Accountant"
 
-#: website/templates/about.html:104 website/templates/begin.html:201
-#: website/templates/services.html:142
+#: website/templates/about.html:104
+msgid "Структура"
+msgstr "Structure"
+
+#: website/templates/about.html:105
+msgid "Структура организации"
+msgstr "Organizational Structure"
+
+#: website/templates/about.html:106
+msgid "Прокрутите по горизонтали, чтобы увидеть схему целиком →"
+msgstr "Scroll horizontally to see the full chart →"
+
+#: website/templates/about.html:114
+msgid "Бухгалтерско-финансовая группа"
+msgstr "Accounting and Finance Group"
+
+#: website/templates/about.html:115
+msgid "Инспектор по кадрам"
+msgstr "HR Inspector"
+
+#: website/templates/about.html:117
+msgid "Главный инженер"
+msgstr "Chief Engineer"
+
+#: website/templates/about.html:120
+msgid "Отдел разработки АСУ ТП"
+msgstr "Process Control Systems Development Department"
+
+#: website/templates/about.html:122
+msgid "Группа изготовления технических устройств"
+msgstr "Technical Equipment Manufacturing Group"
+
+#: website/templates/about.html:125
+msgid "Отдел разработки информационных систем"
+msgstr "Information Systems Development Department"
+
+#: website/templates/about.html:128
+msgid "Металлокерамическая лаборатория"
+msgstr "Metal-Ceramic Laboratory"
+
+#: website/templates/about.html:129
+msgid "Административно-хозяйственная служба"
+msgstr "Administrative and Facilities Service"
+
+#: website/templates/about.html:141 website/templates/begin.html:201
+#: website/templates/services.html:118
 msgid "Заявка"
 msgstr "Get in touch"
 
-#: website/templates/about.html:105 website/templates/begin.html:202
-#: website/templates/services.html:143
+#: website/templates/about.html:142 website/templates/begin.html:202
+#: website/templates/services.html:119
 msgid "Готовы обсудить ваш объект?"
 msgstr "Ready to discuss your project?"
 
-#: website/templates/about.html:106 website/templates/begin.html:203
-#: website/templates/services.html:144
+#: website/templates/about.html:143 website/templates/begin.html:203
+#: website/templates/services.html:120
 msgid "Расскажите о задаче — подберём решение для производства или клиники и рассчитаем стоимость."
 msgstr "Tell us about your task — we'll find a solution for your production site or clinic and quote the cost."
 
-#: website/templates/about.html:113 website/templates/begin.html:210
-#: website/templates/services.html:151
+#: website/templates/about.html:150 website/templates/begin.html:210
+#: website/templates/services.html:127
 msgid "Форма заявки"
 msgstr "Contact form"
 
-#: website/templates/base.html:135 website/templates/news_detail.html:2
+#: website/templates/base.html:216 website/templates/news_detail.html:2
 #: website/templates/project_detail.html:2
 msgid "Квант-АС"
 msgstr "Kvant-AS"
 
-#: website/templates/base.html:146 website/templates/base.html:201
+#: website/templates/base.html:227 website/templates/base.html:282
 msgid "Главная"
 msgstr "Home"
 
-#: website/templates/base.html:147 website/templates/base.html:202
+#: website/templates/base.html:228 website/templates/base.html:283
 #: website/templates/begin.html:63 website/templates/services.html:8
 msgid "Услуги"
 msgstr "Services"
 
-#: website/templates/base.html:148 website/templates/base.html:203
+#: website/templates/base.html:229 website/templates/base.html:284
 #: website/templates/projects.html:8
 msgid "Проекты"
 msgstr "Projects"
 
-#: website/templates/base.html:149 website/templates/base.html:204
+#: website/templates/base.html:230 website/templates/base.html:285
 #: website/templates/begin.html:166 website/templates/news.html:7
 #: website/templates/news_detail.html:33
 msgid "Новости"
 msgstr "News"
 
-#: website/templates/base.html:151 website/templates/base.html:206
-#: website/templates/base.html:322 website/templates/contact.html:8
+#: website/templates/base.html:232 website/templates/base.html:287
+#: website/templates/base.html:403 website/templates/contact.html:8
 msgid "Контакты"
 msgstr "Contacts"
 
-#: website/templates/base.html:155
+#: website/templates/base.html:236
 msgid "Ещё"
 msgstr "More"
 
-#: website/templates/base.html:161 website/templates/base.html:207
+#: website/templates/base.html:242 website/templates/base.html:288
 #: website/templates/jobs.html:7
 msgid "Вакансии"
 msgstr "Careers"
 
-#: website/templates/base.html:162 website/templates/base.html:208
+#: website/templates/base.html:243 website/templates/base.html:289
 #: website/templates/licenses.html:7
 msgid "Лицензии"
 msgstr "Licenses"
 
-#: website/templates/base.html:186 website/templates/base.html:221
+#: website/templates/base.html:267 website/templates/base.html:302
 msgid "Связаться с нами"
 msgstr "Get in touch"
 
-#: website/templates/base.html:191
+#: website/templates/base.html:272
 msgid "Меню"
 msgstr "Menu"
 
-#: website/templates/base.html:212
+#: website/templates/base.html:293
 msgid "Язык"
 msgstr "Language"
 
-#: website/templates/base.html:318
+#: website/templates/base.html:399
 msgid "Республиканское научно-производственное унитарное предприятие. 40 лет опыта в решении вопросов управления производством."
 msgstr "Republican Research and Production Unitary Enterprise. 40 years of experience in production management."
 
-#: website/templates/base.html:324 website/templates/contact.html:29
+#: website/templates/base.html:405 website/templates/contact.html:29
 #: website/templates/contact.html:151
 msgid "г. Минск, ул. Старовиленская, 54"
 msgstr "Minsk, Starovilenskaya St. 54"
 
-#: website/templates/base.html:329 website/templates/contact.html:40
+#: website/templates/base.html:410 website/templates/contact.html:40
 msgid "Режим работы"
 msgstr "Working hours"
 
-#: website/templates/base.html:331 website/templates/contact.html:42
+#: website/templates/base.html:412 website/templates/contact.html:42
 msgid "Пн–Чт: 8:15–17:30"
 msgstr "Mon–Thu: 8:15 AM–5:30 PM"
 
-#: website/templates/base.html:332 website/templates/contact.html:43
+#: website/templates/base.html:413 website/templates/contact.html:43
 msgid "Пт: 8:15–15:45"
 msgstr "Fri: 8:15 AM–3:45 PM"
 
-#: website/templates/base.html:338 website/templates/begin.html:12
+#: website/templates/base.html:419 website/templates/begin.html:12
 msgid "УП «Квант-АС»"
 msgstr "Kvant-AS Enterprise"
 
@@ -661,11 +713,19 @@ msgstr "Work at"
 msgid "«Квант-АС»"
 msgstr "Kvant-AS"
 
-#: website/templates/jobs.html:17
+#: website/templates/jobs.html:28
+msgid "Заинтересовала одна из вакансий?"
+msgstr "Interested in one of these positions?"
+
+#: website/templates/jobs.html:30
+msgid "Откликнуться"
+msgstr "Apply"
+
+#: website/templates/jobs.html:38
 msgid "Сейчас открытых вакансий нет. Если хотите работать с нами — напишите, расскажите о себе, и мы свяжемся, когда появится подходящая позиция."
 msgstr "There are no open positions right now. If you'd like to work with us, write to us and tell us about yourself — we'll reach out when a suitable position opens up."
 
-#: website/templates/jobs.html:20
+#: website/templates/jobs.html:41
 msgid "Написать нам"
 msgstr "Write to us"
 
@@ -762,8 +822,8 @@ msgid "уже сделали"
 msgstr "already delivered"
 
 #: website/templates/projects.html:14
-msgid "Автоматизация промышленных объектов, зуботехническая лаборатория для стоматологических клиник и наше новое направление — веб-приложения."
-msgstr "Automating industrial facilities, a dental lab for clinics, and our new direction — web applications."
+msgid "Автоматизация промышленных объектов, зуботехническая лаборатория для стоматологических клиник и наши веб-проекты."
+msgstr "Automating industrial facilities, a dental lab for clinics, and our web projects."
 
 #: website/templates/projects.html:22
 msgid "Все"
@@ -778,16 +838,16 @@ msgid "Услуги — Квант-АС"
 msgstr "Services — Kvant-AS"
 
 #: website/templates/services.html:11
-msgid "Три направления"
-msgstr "Three directions"
+msgid "Два направления"
+msgstr "Two directions"
 
 #: website/templates/services.html:11
 msgid "одной команды"
 msgstr "of one team"
 
 #: website/templates/services.html:14
-msgid "Промышленная автоматизация с сорокалетней историей, зуботехническая лаборатория для стоматологических клиник и новое направление — веб-приложения."
-msgstr "Industrial automation with a forty-year history, a dental lab for clinics, and a new direction — web applications."
+msgid "Промышленная автоматизация с сорокалетней историей и зуботехническая лаборатория для стоматологических клиник."
+msgstr "Industrial automation with a forty-year history and a dental lab for clinics."
 
 #: website/templates/services.html:22
 msgid "Направление 01"
@@ -856,38 +916,6 @@ msgstr "Digital modeling"
 #: website/templates/services.html:105
 msgid "Компьютерное моделирование протезов сканером Medit T150 в Exocad и Partial CAD, 3D-печать на Formlabs Form 3B."
 msgstr "Computer modeling of prosthetics with a Medit T150 scanner in Exocad and Partial CAD, 3D printing on a Formlabs Form 3B."
-
-#: website/templates/services.html:116
-msgid "Направление 03"
-msgstr "Direction 03"
-
-#: website/templates/services.html:118
-msgid "Новое направление"
-msgstr "New direction"
-
-#: website/templates/services.html:122
-msgid "Расширяем инженерную экспертизу на веб: сайты и внутренние системы для промышленных и медицинских заказчиков — от витрины до панели диспетчеризации."
-msgstr "We're extending our engineering expertise to the web: sites and internal systems for industrial and medical clients — from a showcase site to a dispatch dashboard."
-
-#: website/templates/services.html:125
-msgid "Корпоративные сайты и витрины"
-msgstr "Corporate sites and showcases"
-
-#: website/templates/services.html:126
-msgid "Внутренние системы учёта и заявок"
-msgstr "Internal record-keeping and request systems"
-
-#: website/templates/services.html:127
-msgid "Интерфейсы для диспетчеризации АСУ ТП"
-msgstr "Dashboards for process control dispatch"
-
-#: website/templates/services.html:128
-msgid "Поддержка и развитие после запуска"
-msgstr "Support and development after launch"
-
-#: website/templates/services.html:131
-msgid "Смотреть веб-проекты"
-msgstr "View web projects"
 
 #~ msgid "Дворец Независимости"
 #~ msgstr "Palace of Independence"
@@ -1011,4 +1039,37 @@ msgstr "View web projects"
 
 #~ msgid "Поставка, монтаж и сервисное обслуживание стоматологического оборудования — от одной установки до оснащения целого кабинета."
 #~ msgstr "Supply, installation, and servicing of dental equipment — from a single chair to fully equipping an office."
+
+#~ msgid "Шкафы автоматики"
+#~ msgstr "Automation Cabinets"
+
+#~ msgid "Три направления"
+#~ msgstr "Three directions"
+
+#~ msgid "Направление 03"
+#~ msgstr "Direction 03"
+
+#~ msgid "Новое направление"
+#~ msgstr "New direction"
+
+#~ msgid "Расширяем инженерную экспертизу на веб: сайты и внутренние системы для промышленных и медицинских заказчиков — от витрины до панели диспетчеризации."
+#~ msgstr "We're extending our engineering expertise to the web: sites and internal systems for industrial and medical clients — from a showcase site to a dispatch dashboard."
+
+#~ msgid "Корпоративные сайты и витрины"
+#~ msgstr "Corporate sites and showcases"
+
+#~ msgid "Внутренние системы учёта и заявок"
+#~ msgstr "Internal record-keeping and request systems"
+
+#~ msgid "Интерфейсы для диспетчеризации АСУ ТП"
+#~ msgstr "Dashboards for process control dispatch"
+
+#~ msgid "Поддержка и развитие после запуска"
+#~ msgstr "Support and development after launch"
+
+#~ msgid "Также ведём веб-проекты для внутренних нужд —"
+#~ msgstr "We also build web projects for internal needs —"
+
+#~ msgid "смотреть в портфолио"
+#~ msgstr "view portfolio"
 

@@ -8,10 +8,10 @@
         {{ _('Услуги') }}
     </div>
     <h1 class="font-display text-4xl sm:text-5xl font-light leading-[1.15] max-w-2xl" style="text-wrap: balance;">
-        {{ _('Три направления') }} <span class="text-gradient font-semibold">{{ _('одной команды') }}</span>
+        {{ _('Два направления') }} <span class="text-gradient font-semibold">{{ _('одной команды') }}</span>
     </h1>
     <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-        {{ _('Промышленная автоматизация с сорокалетней историей, зуботехническая лаборатория для стоматологических клиник и новое направление — веб-приложения.') }}
+        {{ _('Промышленная автоматизация с сорокалетней историей и зуботехническая лаборатория для стоматологических клиник.') }}
     </p>
 </section>
 
@@ -109,31 +109,7 @@
     </div>
 </section>
 
-<!-- Web apps — new direction -->
-<section class="max-w-6xl mx-auto px-6 py-16 md:py-20" data-reveal>
-    <div class="grid md:grid-cols-3 gap-12">
-        <div>
-            <div class="text-xs font-mono uppercase tracking-[0.2em] text-accent-cyan mb-3">{{ _('Направление 03') }}</div>
-            <h2 class="font-display text-2xl md:text-3xl font-light" style="text-wrap: balance;">{{ _('Веб-приложения') }}</h2>
-            <span class="inline-block mt-4 text-[11px] font-bold uppercase tracking-[0.1em] text-ink bg-gradient-to-r from-accent to-accent-cyan px-3 py-1">{{ _('Новое направление') }}</span>
-        </div>
-        <div class="md:col-span-2">
-            <p class="text-lg leading-relaxed text-white/80 mb-8">
-                {{ _('Расширяем инженерную экспертизу на веб: сайты и внутренние системы для промышленных и медицинских заказчиков — от витрины до панели диспетчеризации.') }}
-            </p>
-            <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-3 text-sm mb-8">
-                <li class="flex gap-3"><span class="w-1.5 h-1.5 mt-2 shrink-0 bg-accent"></span><span>{{ _('Корпоративные сайты и витрины') }}</span></li>
-                <li class="flex gap-3"><span class="w-1.5 h-1.5 mt-2 shrink-0 bg-accent"></span><span>{{ _('Внутренние системы учёта и заявок') }}</span></li>
-                <li class="flex gap-3"><span class="w-1.5 h-1.5 mt-2 shrink-0 bg-accent"></span><span>{{ _('Интерфейсы для диспетчеризации АСУ ТП') }}</span></li>
-                <li class="flex gap-3"><span class="w-1.5 h-1.5 mt-2 shrink-0 bg-accent"></span><span>{{ _('Поддержка и развитие после запуска') }}</span></li>
-            </ul>
-            <a href="{{ url_for('views.projects_page') }}?category=webapps" class="group/link inline-flex items-center gap-1.5 text-sm font-bold text-accent-cyan">
-                {{ _('Смотреть веб-проекты') }}
-                <span class="transition-transform duration-300 group-hover/link:translate-x-1">→</span>
-            </a>
-        </div>
-    </div>
-</section>
+
 
 <!-- CTA -->
 <section class="bg-gradient-to-br from-accent to-accent-cyan text-ink" data-reveal>

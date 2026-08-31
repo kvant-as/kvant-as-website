@@ -116,6 +116,87 @@
       .nav-link:hover::after {
         right: 0;
       }
+
+      /* Оргструктура на /about — классическое дерево на псевдоэлементах: каждый
+         li сам рисует линии к родителю, поддерева независимо центрируются flex'ом.
+         Внутри контейнера с overflow-x-auto, потому что дерево по природе широкое. */
+      .orgchart {
+        font-size: 0.8125rem;
+      }
+      .orgchart ul {
+        display: flex;
+        justify-content: center;
+        padding-top: 28px;
+        position: relative;
+      }
+      .orgchart li {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        list-style: none;
+        position: relative;
+        padding: 28px 14px 0 14px;
+      }
+      .orgchart li::before,
+      .orgchart li::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 50%;
+        width: 50%;
+        height: 28px;
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
+      }
+      .orgchart li::after {
+        right: auto;
+        left: 50%;
+        border-left: 1px solid rgba(255, 255, 255, 0.18);
+      }
+      .orgchart li:only-child::after,
+      .orgchart li:only-child::before {
+        display: none;
+      }
+      .orgchart li:only-child {
+        padding-top: 0;
+      }
+      .orgchart li:first-child::before,
+      .orgchart li:last-child::after {
+        border: 0 none;
+      }
+      .orgchart li:last-child::before {
+        border-right: 1px solid rgba(255, 255, 255, 0.18);
+      }
+      .orgchart li:first-child::after {
+        border-left: 1px solid rgba(255, 255, 255, 0.18);
+      }
+      .orgchart > ul > li {
+        padding-top: 0;
+      }
+      .orgchart > ul > li::before,
+      .orgchart > ul > li::after {
+        display: none;
+      }
+      .orgchart ul ul::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        border-left: 1px solid rgba(255, 255, 255, 0.18);
+        width: 0;
+        height: 28px;
+      }
+      .orgchart-node {
+        display: inline-block;
+        white-space: nowrap;
+        padding: 10px 16px;
+        background: #0e0e11;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #fff;
+      }
+      .orgchart-node--root {
+        border: 2px solid #22d3ee;
+        font-weight: 700;
+      }
       @media (prefers-reduced-motion: reduce) {
         [data-reveal],
         [data-reveal] .stagger-item {
@@ -315,7 +396,7 @@
                     <span class="text-white">{{ _('квант-ас') }}</span>
                 </div>
                 <p class="text-sm leading-relaxed text-white/50">
-                    {{ _('Республиканское научно-производственное унитарное предприятие. 40 лет опыта в решении вопросов управления производством.') }}
+                    {{ _('Республиканское научно-производственное унитарное предприятие. 30 лет опыта в решении вопросов управления производством.') }}
                 </p>
             </div>
             <div>

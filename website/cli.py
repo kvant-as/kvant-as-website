@@ -46,3 +46,20 @@ def register_cli(app):
             created += 1
         db.session.commit()
         click.echo(f'Добавлено проектов: {created} (пропущено уже существующих: {len(SEED_PROJECTS) - created}).')
+
+    @app.cli.command('send-daily-report')
+    def send_daily_report():
+        """Отправить уведомление о непросмотренных заявках прямо сейчас, если они
+        есть: flask send-daily-report. Для варианта «сразу и один раз» — например,
+        через планировщик ОС. Для времени из .env (NOTIFICATION_TIME) — см. run-scheduler."""
+        from website.email import send_daily_applications_report
+        sent = send_daily_applications_report(app)
+        click.echo('Письмо отправлено.' if sent else 'Непросмотренных заявок нет — письмо не отправлялось.')
+
+    @app.cli.command('run-scheduler')
+    def run_scheduler_cmd():
+        """Долгоживущий процесс: ежедневно отправляет отчёт по заявкам во время
+        из NOTIFICATION_TIME (.env, формат ЧЧ:ММ). Не завершается сам — держи его
+        запущенным (см. README.md — «Ежедневное уведомление о заявках»)."""
+        from website.email import run_scheduler
+        run_scheduler(app)

@@ -1,0 +1,43 @@
+{% extends "admin/base.html" %}
+{% block title %}Вакансии — Админка{% endblock %}
+{% block content %}
+<section class="max-w-6xl mx-auto px-6 py-16">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+        <h1 class="font-display text-3xl font-light">Вакансии</h1>
+        <a href="{{ url_for('admin.vacancies_new') }}" class="bg-gradient-to-r from-accent to-accent-cyan hover:opacity-90 text-ink rounded-full px-5 py-2.5 font-bold text-sm uppercase tracking-[0.06em] transition-opacity duration-300">
+            + Новая вакансия
+        </a>
+    </div>
+
+    {% if items %}
+    <div class="border border-white/10 divide-y divide-white/10">
+        {% for item in items %}
+        <div class="p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                    <span class="font-semibold truncate">{{ item.title }}</span>
+                    {% if item.is_active %}
+                    <span class="text-[10px] font-bold uppercase tracking-[0.08em] text-accent-cyan border border-accent-cyan/40 px-1.5 py-0.5">Показывается на сайте</span>
+                    {% else %}
+                    <span class="text-[10px] font-bold uppercase tracking-[0.08em] text-white/40 border border-white/20 px-1.5 py-0.5">Скрыта</span>
+                    {% endif %}
+                </div>
+                {% if item.description %}
+                <div class="text-xs text-white/40 mt-1 truncate max-w-xl">{{ item.description }}</div>
+                {% endif %}
+            </div>
+            <div class="flex items-center gap-4 text-sm shrink-0">
+                <a href="{{ url_for('admin.vacancies_edit', item_id=item.id) }}" class="font-bold text-accent-cyan">Изменить</a>
+                <form method="POST" action="{{ url_for('admin.vacancies_delete', item_id=item.id) }}" onsubmit="return confirm('Удалить вакансию «{{ item.title }}»?');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="font-bold text-white/50 hover:text-red-400 transition-colors">Удалить</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-white/50">Вакансий пока нет — на сайте показывается стандартный блок «сейчас вакансий нет».</p>
+    {% endif %}
+</section>
+{% endblock %}

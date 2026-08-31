@@ -5,7 +5,7 @@ from flask import (
 
 from website import db
 from website.forms import ContactForm
-from website.models import ContactMessage, Project, News
+from website.models import ContactMessage, Project, News, Vacancy
 from website.languages import LANGUAGES
 from website.projects_data import CATEGORIES
 
@@ -72,7 +72,8 @@ def news_detail_page(slug):
 
 @views.route('/jobs')
 def jobs_page():
-    return render_template('jobs.html')
+    vacancies = Vacancy.query.filter_by(is_active=True).order_by(Vacancy.sort_order, Vacancy.created_at.desc()).all()
+    return render_template('jobs.html', vacancies=vacancies)
 
 @views.route('/licenses')
 def licenses_page():

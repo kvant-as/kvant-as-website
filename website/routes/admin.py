@@ -6,8 +6,8 @@ from flask import (
 from flask_login import login_user, logout_user, login_required, current_user
 
 from website import db
-from website.forms import LoginForm, NewsForm, ProjectForm
-from website.models import User, News, Project, ContactMessage
+from website.forms import LoginForm, NewsForm, ProjectForm, VacancyForm
+from website.models import User, News, Project, ContactMessage, Vacancy
 from website.time import TimeByMinsk
 from website.uploads import save_upload
 
@@ -56,6 +56,7 @@ def dashboard():
         'news_count': News.query.count(),
         'projects_count': Project.query.count(),
         'messages_count': ContactMessage.query.count(),
+        'unreviewed_count': ContactMessage.query.filter_by(is_reviewed=False).count(),
     }
     recent_messages = ContactMessage.query.order_by(ContactMessage.created_at.desc()).limit(5).all()
     return render_template('admin/dashboard.html', stats=stats, recent_messages=recent_messages)
@@ -220,3 +221,65 @@ def projects_delete(item_id):
 def messages_list():
     items = ContactMessage.query.order_by(ContactMessage.created_at.desc()).all()
     return render_template('admin/messages_list.html', items=items)
+
+
+@admin.route('/messages/<int:item_id>/toggle-reviewed', methods=['POST'])
+@admin_required
+def messages_toggle_reviewed(item_id):
+    item = ContactMessage.query.get_or_404(item_id)
+    item.is_reviewed = not item.is_reviewed
+    db.session.commit()
+    return redirect(url_for('admin.messages_list'))
+
+
+# ---------- Вакансии ----------
+
+@admin.route('/vacancies')
+@admin_required
+def vacancies_list():
+    items = Vacancy.query.order_by(Vacancy.sort_order, Vacancy.created_at.desc()).all()
+    return render_template('admin/vacancies_list.html', items=items)
+
+
+@admin.route('/vacancies/new', methods=['GET', 'POST'])
+@admin_required
+def vacancies_new():
+    form = VacancyForm()
+    if form.validate_on_submit():
+        item = Vacancy(
+            title=form.title.data.strip(),
+            description=form.description.data,
+            is_active=form.is_active.data,
+            sort_order=form.sort_order.data or 0,
+        )
+        db.session.add(item)
+        db.session.commit()
+        flash('Вакансия создана.', 'success')
+        return redirect(url_for('admin.vacancies_list'))
+    return render_template('admin/vacancy_form.html', form=form, item=None)
+
+
+@admin.route('/vacancies/<int:item_id>/edit', methods=['GET', 'POST'])
+@admin_required
+def vacancies_edit(item_id):
+    item = Vacancy.query.get_or_404(item_id)
+    form = VacancyForm(obj=item)
+    if form.validate_on_submit():
+        item.title = form.title.data.strip()
+        item.description = form.description.data
+        item.is_active = form.is_active.data
+        item.sort_order = form.sort_order.data or 0
+        db.session.commit()
+        flash('Вакансия обновлена.', 'success')
+        return redirect(url_for('admin.vacancies_list'))
+    return render_template('admin/vacancy_form.html', form=form, item=item)
+
+
+@admin.route('/vacancies/<int:item_id>/delete', methods=['POST'])
+@admin_required
+def vacancies_delete(item_id):
+    item = Vacancy.query.get_or_404(item_id)
+    db.session.delete(item)
+    db.session.commit()
+    flash('Вакансия удалена.', 'success')
+    return redirect(url_for('admin.vacancies_list'))

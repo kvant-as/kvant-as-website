@@ -69,3 +69,10 @@ class ProjectForm(FlaskForm):
     )
     is_featured = BooleanField(_l('Показывать на главной'), default=False)
     sort_order = IntegerField(_l('Порядок сортировки'), default=0, validators=[Optional(), NumberRange(min=0, max=9999)])
+
+
+class VacancyForm(FlaskForm):
+    title = StringField(_l('Должность'), validators=[DataRequired(), Length(max=200)])
+    description = TextAreaField(_l('Описание вакансии'), validators=[Optional()])
+    is_active = BooleanField(_l('Показывать на сайте'), default=True)
+    sort_order = IntegerField(_l('Порядок сортировки'), default=0, validators=[Optional(), NumberRange(min=0, max=9999)])

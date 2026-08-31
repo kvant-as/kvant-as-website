@@ -8,7 +8,7 @@
         {{ _('О компании') }}
     </div>
     <h1 class="font-display text-4xl sm:text-5xl font-light leading-[1.15] max-w-2xl" style="text-wrap: balance;">
-        {{ _('40 лет') }} <span class="text-gradient font-semibold">{{ _('опыта') }}</span> {{ _('в управлении производством') }}
+        {{ _('30 лет') }} <span class="text-gradient font-semibold">{{ _('опыта') }}</span> {{ _('в управлении производством') }}
     </h1>
     <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
         {{ _('Республиканское научно-производственное унитарное предприятие «Квант-АС» проектирует и внедряет автоматизированные системы управления, а также изготавливает зубные протезы для стоматологических поликлиник и кабинетов в собственной зуботехнической лаборатории.') }}
@@ -94,6 +94,43 @@
             <div class="mt-1 text-sm text-muted leading-relaxed">{{ role }}</div>
         </div>
         {% endfor %}
+    </div>
+</section>
+
+<!-- Организационная структура -->
+<section class="bg-surface" data-reveal>
+    <div class="max-w-6xl mx-auto px-6 py-20 md:py-28">
+        <div class="mb-14 max-w-xl">
+            <div class="text-xs font-mono uppercase tracking-[0.2em] text-muted mb-3">{{ _('Структура') }}</div>
+            <h2 class="font-display text-3xl md:text-4xl font-light" style="text-wrap: balance;">{{ _('Структура организации') }}</h2>
+            <p class="mt-4 text-sm text-muted md:hidden">{{ _('Прокрутите по горизонтали, чтобы увидеть схему целиком →') }}</p>
+        </div>
+
+        <div class="orgchart border border-white/10 bg-ink overflow-x-auto p-8 md:p-12">
+            <ul>
+                <li>
+                    <div class="orgchart-node orgchart-node--root">{{ _('Директор') }}</div>
+                    <ul>
+                        <li><div class="orgchart-node">{{ _('Бухгалтерско-финансовая группа') }}</div></li>
+                        <li><div class="orgchart-node">{{ _('Инспектор по кадрам') }}</div></li>
+                        <li>
+                            <div class="orgchart-node">{{ _('Главный инженер') }}</div>
+                            <ul>
+                                <li>
+                                    <div class="orgchart-node">{{ _('Отдел разработки АСУ ТП') }}</div>
+                                    <ul>
+                                        <li><div class="orgchart-node">{{ _('Группа изготовления технических устройств') }}</div></li>
+                                    </ul>
+                                </li>
+                                <li><div class="orgchart-node">{{ _('Отдел разработки информационных систем') }}</div></li>
+                            </ul>
+                        </li>
+                        <li><div class="orgchart-node">{{ _('Металлокерамическая лаборатория') }}</div></li>
+                        <li><div class="orgchart-node">{{ _('Административно-хозяйственная служба') }}</div></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
     </div>
 </section>
 

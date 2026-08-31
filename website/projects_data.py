@@ -7,7 +7,6 @@ from flask_babel import lazy_gettext as _l
 
 CATEGORIES = [
     ('asu', _l('АСУ ТП')),
-    ('cabinets', _l('Шкафы автоматики')),
     ('dental', _l('Стоматология')),
     ('webapps', _l('Веб-приложения')),
 ]

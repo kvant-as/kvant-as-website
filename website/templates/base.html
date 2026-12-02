@@ -1,10 +1,11 @@
+{% from "_logo.html" import logo_mark -%}
 <!DOCTYPE html>
 <html lang="ru" class="scroll-smooth">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="icon" href="{{ url_for('static', filename='img/logo/logo-kvant-еmpty.png') }}" type="image/png">
+    <link rel="icon" href="{{ url_for('static', filename='img/logo/logo-kvant.svg') }}" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -100,6 +101,145 @@
         opacity: 1;
         transform: translateY(0);
       }
+      /* Заголовок секции «проявляется» из размытия чуть раньше остального содержимого. */
+      [data-reveal] :is(h1, h2) {
+        filter: blur(8px);
+        transition: filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      [data-reveal].is-visible :is(h1, h2) {
+        filter: blur(0);
+      }
+      /* Варианты появления: data-reveal="left" | "right" | "zoom". */
+      [data-reveal="left"] { transform: translateX(-48px); }
+      [data-reveal="right"] { transform: translateX(48px); }
+      [data-reveal="zoom"] { transform: scale(0.94); }
+      [data-reveal].is-visible { transform: none; }
+
+      /* AJAX-переходы: старая страница уезжает вверх и гаснет, новая выплывает снизу. */
+      #page-root {
+        transition: opacity 0.22s ease, transform 0.22s ease;
+      }
+      #page-root.is-leaving {
+        opacity: 0;
+        transform: translateY(-12px);
+      }
+      #page-root.is-entering {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: none;
+      }
+      /* Индикатор загрузки страницы и прогресс прокрутки — тонкие градиентные полоски. */
+      #page-loader {
+        position: fixed;
+        top: 0; left: 0; right: 0;
+        height: 2px;
+        z-index: 60;
+        background: linear-gradient(90deg, #3B82F6, #22D3EE);
+        transform-origin: left;
+        transform: scaleX(0);
+        opacity: 0;
+        transition: transform 0.3s ease, opacity 0.3s ease 0.2s;
+      }
+      #page-loader.is-loading {
+        opacity: 1;
+        transform: scaleX(0.7);
+        transition: transform 2.5s cubic-bezier(0.1, 0.6, 0.3, 1), opacity 0s;
+      }
+      #scroll-progress {
+        position: absolute;
+        left: 0; right: 0; bottom: -1px;
+        height: 1px;
+        background: linear-gradient(90deg, #3B82F6, #22D3EE);
+        transform-origin: left;
+        transform: scaleX(0);
+      }
+      header { transition: box-shadow 0.3s ease, background-color 0.3s ease; }
+      header.is-scrolled {
+        background-color: rgba(5, 5, 7, 0.97);
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
+      }
+      /* Скелетоны: переливающаяся сине-голубая полоса бежит по серым заготовкам,
+         пока данные из БД или картинки ещё не загрузились. */
+      @keyframes skeleton-shimmer {
+        from { background-position: 150% 0; }
+        to { background-position: -50% 0; }
+      }
+      .skeleton,
+      .skeleton-box {
+        background-color: rgba(255, 255, 255, 0.04);
+        background-image: linear-gradient(100deg,
+          rgba(255, 255, 255, 0) 30%,
+          rgba(59, 130, 246, 0.14) 45%,
+          rgba(34, 211, 238, 0.16) 52%,
+          rgba(255, 255, 255, 0) 68%);
+        background-size: 220% 100%;
+        background-repeat: no-repeat;
+        animation: skeleton-shimmer 1.5s ease-in-out infinite;
+      }
+      #page-root img.img-fade {
+        transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      #page-root img.img-pending { opacity: 0; }
+      #page-root[aria-busy="true"] .skeleton { animation-duration: 1.2s; }
+
+      .cookie-banner {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(34, 211, 238, 0.06);
+      }
+      .cookie-banner.is-open { opacity: 1; transform: none; }
+      .cookie-banner.is-attention { animation: cookie-nudge 0.5s ease; }
+      @keyframes cookie-nudge {
+        30% { transform: translateY(-6px); }
+        60% { transform: translateY(2px); }
+      }
+
+      /* 3D-сеть на первом экране главной: появляется плавно и растворяется к краям,
+         чтобы не спорить с текстом. На телефоне — приглушённее, текст поверх. */
+      .hero-network {
+        opacity: 0;
+        transition: opacity 1.6s ease;
+        -webkit-mask-image: radial-gradient(ellipse 70% 75% at 60% 50%, #000 35%, transparent 100%);
+        mask-image: radial-gradient(ellipse 70% 75% at 60% 50%, #000 35%, transparent 100%);
+      }
+      .hero-network.is-ready { opacity: 0.9; }
+      @media (max-width: 767px) {
+        .hero-network.is-ready { opacity: 0.4; }
+      }
+
+      /* Знак в шапке/подвале: при наведении «приподнимается» и чуть поворачивается в 3D. */
+      .kvant-logo {
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+        transform: perspective(200px) rotateX(0) rotateY(0);
+      }
+      .logo-link:hover .kvant-logo {
+        transform: perspective(200px) rotateX(10deg) rotateY(-16deg) translateY(-2px);
+        filter: drop-shadow(0 6px 10px rgba(34, 211, 238, 0.35));
+      }
+      /* Кнопки соцсетей в подвале: круг с градиентной обводкой, при наведении — заливка. */
+      .social-link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 9999px;
+        color: rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        transition: color 0.3s ease, border-color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+      }
+      .social-link:hover {
+        color: #050507;
+        border-color: transparent;
+        background: linear-gradient(135deg, #3B82F6, #22D3EE);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px -6px rgba(34, 211, 238, 0.5);
+      }
+      .nav-link.is-active { color: #fff; }
+      .nav-link.is-active::after { right: 0; }
+
       .nav-link {
         position: relative;
       }
@@ -193,15 +333,30 @@
         border: 1px solid rgba(255, 255, 255, 0.15);
         color: #fff;
       }
+      /* Когда 3D-модель построилась, обычная схема остаётся только для скринридеров. */
+      .orgchart--replaced {
+        position: absolute !important;
+        width: 1px; height: 1px;
+        overflow: hidden; clip: rect(0 0 0 0);
+        padding: 0 !important; border: 0 !important;
+      }
+      .orgchart--replaced ~ .orgchart-scroll-hint,
+      section:has(.orgchart--replaced) .orgchart-scroll-hint { display: none; }
       .orgchart-node--root {
         border: 2px solid #22d3ee;
         font-weight: 700;
       }
       @media (prefers-reduced-motion: reduce) {
         [data-reveal],
-        [data-reveal] .stagger-item {
+        [data-reveal] .stagger-item,
+        [data-reveal] :is(h1, h2),
+        #page-root,
+        .skeleton,
+        .skeleton-box {
+          animation: none !important;
           opacity: 1 !important;
           transform: none !important;
+          filter: none !important;
           transition: none !important;
         }
         .animate-drift {
@@ -216,11 +371,14 @@
     <title>{% block title %}{{ _('Квант-АС') }}{% endblock %}</title>
   </head>
   <body class="bg-ink text-white font-sans min-h-screen flex flex-col antialiased">
+    <div id="page-loader" aria-hidden="true"></div>
     {% if not hide_header %}
         <header class="sticky top-0 z-40 bg-ink/90 backdrop-blur border-b border-white/10">
-            <nav class="max-w-6xl mx-auto flex justify-between items-center px-6 py-5">
-                <a href="/" class="flex items-baseline gap-0.5 font-display text-lg font-extrabold tracking-tight">
-                    <span class="text-white">{{ _('квант-ас') }}</span>
+            <nav class="max-w-6xl mx-auto flex justify-between items-center gap-6 px-6 py-5">
+                <a href="/" class="logo-link group flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight" aria-label="{{ _('Квант-АС') }} — {{ _('Главная') }}">
+                    {{ logo_mark('hdr', 'w-9 h-9 shrink-0') }}
+                    {# на средних экранах меню занимает всю ширину — там остаётся только знак #}
+                    <span class="text-white whitespace-nowrap md:hidden xl:inline">{{ _('квант-ас') }}</span>
                 </a>
 
                 <ul class="hidden md:flex items-center gap-8 text-xs font-bold uppercase tracking-[0.12em] text-white/70">
@@ -303,10 +461,13 @@
                     </a>
                 </div>
             </div>
+            <div id="scroll-progress" aria-hidden="true"></div>
         </header>
     {% endif %}
 
     <main class="flex-grow">
+      {# Всё внутри #page-root подменяется при AJAX-переходе; шапка, подвал и скрипты остаются. #}
+      <div id="page-root">
       {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
         <div class="max-w-6xl mx-auto px-6 pt-6">
@@ -322,66 +483,10 @@
 
       {% block content %}
       {% endblock %}
+      </div>
 
       {% block javascript %}
-        <script>
-          // Мобильное меню: гамбургер открывает/закрывает панель, меняет иконку,
-          // закрывается по Esc и при возврате к десктопной ширине.
-          (function () {
-            var btn = document.getElementById('mobile-menu-toggle');
-            var menu = document.getElementById('mobile-menu');
-            if (!btn || !menu) return;
-            var iconBurger = document.getElementById('icon-burger');
-            var iconClose = document.getElementById('icon-close');
-
-            function closeMenu() {
-              menu.classList.add('hidden');
-              btn.setAttribute('aria-expanded', 'false');
-              iconBurger.classList.remove('hidden');
-              iconClose.classList.add('hidden');
-            }
-            function openMenu() {
-              menu.classList.remove('hidden');
-              btn.setAttribute('aria-expanded', 'true');
-              iconBurger.classList.add('hidden');
-              iconClose.classList.remove('hidden');
-            }
-
-            btn.addEventListener('click', function () {
-              var isOpen = btn.getAttribute('aria-expanded') === 'true';
-              if (isOpen) { closeMenu(); } else { openMenu(); }
-            });
-            document.addEventListener('keydown', function (e) {
-              if (e.key === 'Escape') closeMenu();
-            });
-            var desktopQuery = window.matchMedia('(min-width: 768px)');
-            var onDesktopChange = function (e) { if (e.matches) closeMenu(); };
-            if (desktopQuery.addEventListener) {
-              desktopQuery.addEventListener('change', onDesktopChange);
-            } else if (desktopQuery.addListener) {
-              desktopQuery.addListener(onDesktopChange);
-            }
-          })();
-        </script>
-        <script>
-          // Плавное появление блоков с [data-reveal] при прокрутке до них.
-          (function () {
-            var targets = document.querySelectorAll('[data-reveal]');
-            if (!('IntersectionObserver' in window) || !targets.length) {
-              targets.forEach(function (el) { el.classList.add('is-visible'); });
-              return;
-            }
-            var observer = new IntersectionObserver(function (entries) {
-              entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                  entry.target.classList.add('is-visible');
-                  observer.unobserve(entry.target);
-                }
-              });
-            }, { threshold: 0.12, rootMargin: '0px 0px -12% 0px' });
-            targets.forEach(function (el) { observer.observe(el); });
-          })();
-        </script>
+        {# Меню, анимации при прокрутке и AJAX-переходы — static/js/base.js #}
         <script src="{{ url_for('static', filename='js/base.js') }}"></script>
         <script src="{{ url_for('static', filename='js/cookie.js') }}"></script>
       {% endblock %}
@@ -392,12 +497,39 @@
         <div class="h-1 bg-gradient-to-r from-accent to-accent-cyan"></div>
         <div class="max-w-6xl mx-auto px-6 py-14 grid gap-10 sm:grid-cols-3">
             <div>
-                <div class="flex items-baseline gap-0.5 font-display text-base font-extrabold mb-4">
+                <a href="/" class="logo-link group inline-flex items-center gap-3 font-display text-base font-extrabold mb-4">
+                    {{ logo_mark('ftr', 'w-11 h-11 shrink-0') }}
                     <span class="text-white">{{ _('квант-ас') }}</span>
-                </div>
+                </a>
                 <p class="text-sm leading-relaxed text-white/50">
                     {{ _('Республиканское научно-производственное унитарное предприятие. 30 лет опыта в решении вопросов управления производством.') }}
                 </p>
+
+                {# Соцсети. Чтобы добавить ещё одну — скопируйте <a> и поменяйте ссылку, подпись и иконку. #}
+                <div class="mt-6 flex items-center gap-3">
+                    <a href="https://rutube.ru/channel/77397470/" target="_blank" rel="noopener" data-no-ajax
+                       class="social-link group" aria-label="{{ _('Канал на Rutube') }}" title="Rutube">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="2.5" y="4.5" width="19" height="15" rx="4" stroke="currentColor" stroke-width="1.6"/>
+                            <path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/>
+                        </svg>
+                    </a>
+                    {# TODO: вставить ссылку на Telegram-канал вместо '#'; пока клик по кнопке ничего не делает #}
+                    {% set telegram_url = '#' %}
+                    <a href="{{ telegram_url }}" {% if telegram_url == '#' %}onclick="return false;"{% else %}target="_blank" rel="noopener"{% endif %} data-no-ajax
+                       class="social-link group" aria-label="{{ _('Канал в Telegram') }}" title="Telegram">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M21 4.5 2.8 11.6c-.8.3-.8 1.4 0 1.7l4.5 1.6 1.7 5.3c.2.7 1.1.9 1.6.3l2.5-2.6 4.6 3.4c.6.4 1.4.1 1.6-.6L21.9 5.6c.2-.8-.5-1.4-.9-1.1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                            <path d="m7.3 14.9 9.4-6.4-6.9 7.4" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/kvant-as" target="_blank" rel="noopener" data-no-ajax
+                       class="social-link group" aria-label="{{ _('Мы на GitHub') }}" title="GitHub">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2.2Z"/>
+                        </svg>
+                    </a>
+                </div>
             </div>
             <div>
                 <div class="text-xs font-bold uppercase tracking-[0.14em] text-accent-cyan mb-3">{{ _('Контакты') }}</div>
@@ -415,11 +547,34 @@
             </div>
         </div>
         <div class="border-t border-white/10">
-            <div class="max-w-6xl mx-auto px-6 py-4 text-xs text-white/40">
-                © 2026 {{ _('УП «Квант-АС»') }}
+            <div class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-white/40">
+                <span>© 2026 {{ _('УП «Квант-АС»') }}</span>
+                <button type="button" data-cookie-settings class="hover:text-accent-cyan transition-colors">{{ _('Настройки cookie') }}</button>
             </div>
         </div>
     </footer>
     {% endif %}
+
+    {# Согласие на cookie — логика в static/js/cookie.js. Вне #page-root, поэтому
+       переживает AJAX-переходы. Подписи data-reason-* показываются, когда посетитель
+       пытается сделать то, что без cookie не работает. #}
+    <div id="cookie-banner" class="cookie-banner hidden fixed z-50 inset-x-4 bottom-4 md:inset-x-auto md:right-6 md:bottom-6 md:max-w-md border border-white/15 bg-surface/95 backdrop-blur p-6"
+         role="dialog" aria-modal="false" aria-labelledby="cookie-banner-title"
+         data-reason-form="{{ _('Чтобы отправить форму, нужна техническая cookie — она защищает форму от подделки.') }}"
+         data-reason-lang="{{ _('Чтобы запомнить выбранный язык, нужна cookie.') }}">
+        <div id="cookie-banner-title" class="text-xs font-mono uppercase tracking-[0.14em] text-accent-cyan mb-3">{{ _('Cookie') }}</div>
+        <p class="text-sm text-white/80 leading-relaxed">
+            {{ _('Сайт использует одну техническую cookie: она защищает формы от подделки. Рекламы и аналитики нет. Пока вы не согласитесь, мы ничего не сохраняем в вашем браузере.') }}
+        </p>
+        <p data-cookie-reason class="hidden mt-3 text-sm text-accent-cyan leading-relaxed"></p>
+        <div class="mt-5 flex flex-wrap gap-3">
+            <button type="button" data-cookie-accept class="bg-gradient-to-r from-accent to-accent-cyan hover:opacity-90 text-ink rounded-full px-6 py-2.5 font-bold text-xs uppercase tracking-[0.08em] transition-opacity">
+                {{ _('Принять') }}
+            </button>
+            <button type="button" data-cookie-decline class="btn-outline-gradient px-6 py-2.5 font-bold text-xs uppercase tracking-[0.08em] text-white hover:text-accent-cyan transition-colors">
+                {{ _('Отказаться') }}
+            </button>
+        </div>
+    </div>
   </body>
 </html>

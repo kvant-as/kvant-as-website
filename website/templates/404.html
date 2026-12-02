@@ -1,12 +1,12 @@
 {% extends "base.html" %}
+{% from "_logo.html" import logo_mark %}
 {% block title %}{{ _('Страница не найдена — Квант-АС') }}{% endblock %}
 {% block content %}
 
 <section class="min-h-screen flex flex-col items-center justify-center text-center px-6">
-    <a href="/" class="absolute top-8 left-8 flex items-baseline gap-0.5 font-display text-lg font-extrabold tracking-tight">
-        <span class="text-white/40 font-mono">&lt;</span>
+    <a href="/" class="logo-link group absolute top-8 left-8 flex items-center gap-2.5 font-display text-lg font-extrabold tracking-tight">
+        {{ logo_mark('err', 'w-9 h-9 shrink-0') }}
         <span class="text-white">{{ _('квант-ас') }}</span>
-        <span class="text-white/40 font-mono">&gt;</span>
     </a>
 
     <div class="text-xs font-mono uppercase tracking-[0.2em] text-muted mb-6">{{ _('Ошибка 404') }}</div>

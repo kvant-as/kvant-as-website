@@ -1073,3 +1073,44 @@ msgstr "Computer modeling of prosthetics with a Medit T150 scanner in Exocad and
 #~ msgid "смотреть в портфолио"
 #~ msgstr "view portfolio"
 
+
+msgid "Потяните, чтобы повернуть"
+msgstr "Drag to rotate"
+
+
+msgid "Приблизить"
+msgstr "Zoom in"
+
+msgid "Отдалить"
+msgstr "Zoom out"
+
+msgid "Вернуть вид"
+msgstr "Reset view"
+
+msgid "Потяните, чтобы повернуть · Ctrl + колесо или щипок — приближение"
+msgstr "Drag to rotate · Ctrl + wheel or pinch to zoom"
+
+msgid "правая кнопка — сдвиг"
+msgstr "right button to pan"
+
+
+msgid "Настройки cookie"
+msgstr "Cookie settings"
+
+msgid "Cookie"
+msgstr "Cookie"
+
+msgid "Чтобы отправить форму, нужна техническая cookie — она защищает форму от подделки."
+msgstr "To submit the form, a technical cookie is required — it protects the form from forgery."
+
+msgid "Чтобы запомнить выбранный язык, нужна cookie."
+msgstr "A cookie is required to remember the selected language."
+
+msgid "Сайт использует одну техническую cookie: она защищает формы от подделки. Рекламы и аналитики нет. Пока вы не согласитесь, мы ничего не сохраняем в вашем браузере."
+msgstr "This site uses a single technical cookie: it protects forms from forgery. No ads, no analytics. Until you agree, nothing is stored in your browser."
+
+msgid "Принять"
+msgstr "Accept"
+
+msgid "Отказаться"
+msgstr "Decline"

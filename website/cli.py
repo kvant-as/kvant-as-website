@@ -31,6 +31,30 @@ def register_cli(app):
         db.session.commit()
         click.echo(f'Администратор {username} создан.')
 
+    @app.cli.command('reset-password')
+    @click.option('--email', prompt=True)
+    def reset_password(email):
+        """Задать новый пароль администратору: flask reset-password"""
+        from website import db
+        from website.models import User
+
+        user = User.query.filter_by(email=email.strip().lower()).first()
+        if not user:
+            click.echo('Пользователь с таким email не найден.')
+            return
+
+        password = getpass.getpass('Новый пароль: ')
+        if password != getpass.getpass('Повторите пароль: '):
+            click.echo('Пароли не совпадают.')
+            return
+        if len(password) < 8:
+            click.echo('Пароль должен быть не короче 8 символов.')
+            return
+
+        user.set_password(password)
+        db.session.commit()
+        click.echo(f'Пароль для {user.email} обновлён.')
+
     @app.cli.command('seed-projects')
     def seed_projects():
         """Первичное заполнение таблицы проектов (один раз): flask seed-projects"""

@@ -1,0 +1,50 @@
+{#
+  Знак «Квант-АС»: стилизованная «К» из трёх фигур (треугольник, стрелка вверх-вправо,
+  треугольник снизу). Объём собирается слоями: тёмная «выдавленная» толщина со сдвигом
+  вниз-вправо, лицевая грань с сине-голубым градиентом сайта (accent → accent-cyan),
+  блик сверху-слева и мягкое голубое свечение. Скруглённые углы — обводка того же цвета
+  с round-стыками.
+
+  Использование: {% from "_logo.html" import logo_mark %}
+                 {{ logo_mark('hdr', 'w-8 h-8') }}
+  id — уникальный префикс на странице: градиенты в SVG адресуются по id, а одинаковые
+  id у двух знаков (например, в шапке и подвале) ломают заливку в скрытых копиях.
+#}
+{% macro logo_mark(id, class='') -%}
+<svg class="kvant-logo {{ class }}" viewBox="-3 -1 64 68" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="{{ id }}-face" gradientUnits="userSpaceOnUse" x1="2" y1="3" x2="56" y2="60">
+      <stop offset="0" stop-color="#60A5FA"/>
+      <stop offset="0.5" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="{{ id }}-side" gradientUnits="userSpaceOnUse" x1="2" y1="3" x2="56" y2="60">
+      <stop offset="0" stop-color="#1E3A8A"/>
+      <stop offset="1" stop-color="#0E5E73"/>
+    </linearGradient>
+    <linearGradient id="{{ id }}-shine" gradientUnits="userSpaceOnUse" x1="2" y1="3" x2="40" y2="55">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#fff" stop-opacity="0.08"/>
+      <stop offset="0.6" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="{{ id }}-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="2.4" flood-color="#22D3EE" flood-opacity="0.35"/>
+    </filter>
+    <g id="{{ id }}-shape" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M5 8 L42 8 L43 3 L55 16 L41 32 L40 26 L32 26 Z"/>
+      <path d="M4 17 L28 32 L1 52 Z"/>
+      <path d="M30 42.5 L50 59 L9.5 59 Z"/>
+    </g>
+  </defs>
+  <g filter="url(#{{ id }}-glow)">
+    {# толщина: несколько слоёв со сдвигом, от тёмного к светлее #}
+    <use href="#{{ id }}-shape" transform="translate(2.6 3.4)" fill="#0B1E4D" stroke="#0B1E4D"/>
+    <use href="#{{ id }}-shape" transform="translate(1.8 2.4)" fill="url(#{{ id }}-side)" stroke="url(#{{ id }}-side)"/>
+    <use href="#{{ id }}-shape" transform="translate(0.9 1.2)" fill="url(#{{ id }}-side)" stroke="url(#{{ id }}-side)" opacity="0.85"/>
+    {# лицевая грань и блик #}
+    <use href="#{{ id }}-shape" fill="url(#{{ id }}-face)" stroke="url(#{{ id }}-face)"/>
+    <mask id="{{ id }}-mask" maskUnits="userSpaceOnUse" x="-5" y="-5" width="70" height="75"><use href="#{{ id }}-shape" fill="#fff" stroke="#fff"/></mask>
+    <rect x="-5" y="-5" width="70" height="75" fill="url(#{{ id }}-shine)" mask="url(#{{ id }}-mask)"/>
+  </g>
+</svg>
+{%- endmacro %}

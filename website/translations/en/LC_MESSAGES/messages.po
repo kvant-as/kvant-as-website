@@ -16,7 +16,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.18.0\n"
+"Generated-By: Babel 2.19.0\n"
 
 #: website/forms.py:12
 msgid "Имя"
@@ -916,6 +916,135 @@ msgstr "Digital modeling"
 #: website/templates/services.html:105
 msgid "Компьютерное моделирование протезов сканером Medit T150 в Exocad и Partial CAD, 3D-печать на Formlabs Form 3B."
 msgstr "Computer modeling of prosthetics with a Medit T150 scanner in Exocad and Partial CAD, 3D printing on a Formlabs Form 3B."
+
+msgid "Потяните, чтобы повернуть"
+msgstr "Drag to rotate"
+
+msgid "Приблизить"
+msgstr "Zoom in"
+
+msgid "Отдалить"
+msgstr "Zoom out"
+
+msgid "Вернуть вид"
+msgstr "Reset view"
+
+msgid "Потяните, чтобы повернуть · Ctrl + колесо или щипок — приближение"
+msgstr "Drag to rotate · Ctrl + wheel or pinch to zoom"
+
+msgid "правая кнопка — сдвиг"
+msgstr "right button to pan"
+
+msgid "Настройки cookie"
+msgstr "Cookie settings"
+
+msgid "Cookie"
+msgstr "Cookie"
+
+msgid "Чтобы отправить форму, нужна техническая cookie — она защищает форму от подделки."
+msgstr "To submit the form, a technical cookie is required — it protects the form from forgery."
+
+msgid "Чтобы запомнить выбранный язык, нужна cookie."
+msgstr "A cookie is required to remember the selected language."
+
+msgid "Сайт использует одну техническую cookie: она защищает формы от подделки. Рекламы и аналитики нет. Пока вы не согласитесь, мы ничего не сохраняем в вашем браузере."
+msgstr "This site uses a single technical cookie: it protects forms from forgery. No ads, no analytics. Until you agree, nothing is stored in your browser."
+
+msgid "Принять"
+msgstr "Accept"
+
+msgid "Отказаться"
+msgstr "Decline"
+
+msgid "Версия для слабовидящих"
+msgstr "Version for the visually impaired"
+
+msgid "Настройки версии для слабовидящих"
+msgstr "Settings for the visually impaired version"
+
+msgid "Размер шрифта"
+msgstr "Font size"
+
+msgid "Шрифт"
+msgstr "Font"
+
+msgid "Крупный шрифт"
+msgstr "Large font"
+
+msgid "Очень крупный шрифт"
+msgstr "Extra large font"
+
+msgid "Максимальный шрифт"
+msgstr "Maximum font"
+
+msgid "Цветовая схема"
+msgstr "Colour scheme"
+
+msgid "Цвет"
+msgstr "Colour"
+
+msgid "Белый текст на чёрном"
+msgstr "White text on black"
+
+msgid "Чёрный текст на белом"
+msgstr "Black text on white"
+
+msgid "Тёмно-синий текст на голубом"
+msgstr "Dark blue text on light blue"
+
+msgid "Изображения"
+msgstr "Images"
+
+msgid "Вкл"
+msgstr "On"
+
+msgid "Ч/б"
+msgstr "B/W"
+
+msgid "Выкл"
+msgstr "Off"
+
+msgid "Интервал между буквами"
+msgstr "Letter spacing"
+
+msgid "Интервал"
+msgstr "Spacing"
+
+msgid "Обычный"
+msgstr "Normal"
+
+msgid "Средний"
+msgstr "Medium"
+
+msgid "Большой"
+msgstr "Large"
+
+msgid "Обычная версия"
+msgstr "Standard version"
+
+msgid "Проведите пальцем, чтобы повернуть · щипок — приближение"
+msgstr "Swipe to rotate · pinch to zoom"
+
+msgid "30 лет"
+msgstr "30 years"
+
+msgid "30+"
+msgstr "30+"
+
+msgid "20+"
+msgstr "20+"
+
+msgid "Республиканское научно-производственное унитарное предприятие. 30 лет опыта в решении вопросов управления производством."
+msgstr "Republican Scientific and Production Unitary Enterprise. 30 years of experience in production management."
+
+msgid "Канал на Rutube"
+msgstr "Rutube channel"
+
+msgid "Канал в Telegram"
+msgstr "Telegram channel"
+
+msgid "Мы на GitHub"
+msgstr "We are on GitHub"
 
 #~ msgid "Дворец Независимости"
 #~ msgstr "Palace of Independence"

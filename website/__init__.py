@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 from urllib.parse import quote_plus
 
 from flask import Flask, render_template, request, session
+from flask.sessions import SecureCookieSessionInterface
 from flask_babel import Babel
 from flask_sqlalchemy import SQLAlchemy
 from flask_bcrypt import Bcrypt
@@ -25,17 +26,41 @@ migrate = Migrate()
 csrf = CSRFProtect()
 babel = Babel()
 
-login_manager.login_view = 'admin.login'
+login_manager.login_view = 'auth.login'
 login_manager.login_message = 'Войдите, чтобы открыть эту страницу.'
 login_manager.login_message_category = 'error'
 
 def get_locale():
-    # 1. язык, явно выбранный пользователем через переключатель в шапке
+    # Язык, явно выбранный через переключатель в шапке (хранится в сессии — то есть
+    # только если посетитель согласился на cookie). Иначе — всегда русский,
+    # независимо от языка браузера.
     lang = session.get('lang')
     if lang in LANGUAGES:
         return lang
-    # 2. язык браузера, если он есть среди поддерживаемых
-    return request.accept_languages.best_match(LANGUAGES.keys()) or DEFAULT_LANGUAGE
+    return DEFAULT_LANGUAGE
+
+
+# Согласие на cookie: баннер (static/js/cookie.js) ставит cookie_consent=1 после «Принять».
+# Пока его нет, сервер не сохраняет сессионную cookie вовсе (и удаляет оставшуюся),
+# то есть в браузере посетителя ничего не хранится.
+CONSENT_COOKIE = 'cookie_consent'
+
+
+def has_cookie_consent():
+    return request.cookies.get(CONSENT_COOKIE) == '1'
+
+
+class ConsentSessionInterface(SecureCookieSessionInterface):
+    def save_session(self, app, session, response):
+        if has_cookie_consent():
+            return super().save_session(app, session, response)
+        name = self.get_cookie_name(app)
+        if name in request.cookies:
+            response.delete_cookie(
+                name,
+                domain=self.get_cookie_domain(app),
+                path=self.get_cookie_path(app),
+            )
 
 def build_database_uri():
     user = quote_plus(os.getenv('DB_USER', 'kyrator'))
@@ -62,6 +87,8 @@ def create_app():
         SEND_FILE_MAX_AGE_DEFAULT=0,
         UPLOAD_FOLDER=os.path.join(static_dir, 'img', 'uploads'),
     )
+
+    app.session_interface = ConsentSessionInterface()
 
     db.init_app(app)
     bcrypt.init_app(app)
@@ -91,8 +118,12 @@ def create_app():
     from .routes.views import views
     app.register_blueprint(views, url_prefix='/')
 
-    from .routes.admin import admin
-    app.register_blueprint(admin, url_prefix='/admin')
+    from .routes.auth import auth
+    app.register_blueprint(auth)
+
+    # Админ-панель — движок eres-admin (отдельный репозиторий), разделы описаны в website/admin.py.
+    from .admin import init_admin
+    init_admin(app)
 
     from .cli import register_cli
     register_cli(app)

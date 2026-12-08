@@ -1,13 +1,13 @@
-{% extends "admin/base.html" %}
-{% block title %}Вход — Админка{% endblock %}
+{% extends "base.html" %}
+{% from "_logo.html" import logo_mark %}
+{% block title %}Вход в админку — Квант-АС{% endblock %}
 {% block content %}
 <section class="max-w-sm mx-auto px-6 py-24">
-    <div class="flex items-baseline gap-0.5 font-display text-xl font-extrabold tracking-tight mb-10">
-        <span class="text-white/40 font-mono">&lt;</span>
+    <a href="/" class="logo-link group flex items-center gap-3 font-display text-xl font-extrabold tracking-tight mb-10">
+        {{ logo_mark('login', 'w-12 h-12 shrink-0') }}
         <span>квант-ас</span>
-        <span class="text-white/40 font-mono">&gt;</span>
-        <span class="ml-1.5 text-xs font-mono uppercase tracking-[0.1em] text-accent-cyan">admin</span>
-    </div>
+        <span class="text-xs font-mono uppercase tracking-[0.1em] text-accent-cyan">admin</span>
+    </a>
 
     <form method="POST" class="space-y-6" novalidate>
         {{ form.hidden_tag() }}

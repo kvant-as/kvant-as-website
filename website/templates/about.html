@@ -110,7 +110,7 @@
     {# 3D-модель (static/js/orgchart3d.js) на всю ширину экрана; строится из списка ниже,
        без WebGL остаётся обычная схема. #}
     <div id="orgchart-3d" class="hidden relative border-y border-white/10 bg-ink overflow-hidden">
-        <div data-canvas class="h-[480px] md:h-[680px] cursor-grab active:cursor-grabbing"></div>
+        <div data-canvas class="h-[420px] md:h-[680px] cursor-grab active:cursor-grabbing"></div>
 
         <div class="absolute right-4 top-4 md:right-6 md:top-6 flex flex-col border border-white/15 bg-surface/80 backdrop-blur">
             <button type="button" data-zoom="in" class="w-10 h-10 flex items-center justify-center text-white/70 hover:text-accent-cyan hover:bg-white/5 transition-colors" aria-label="{{ _('Приблизить') }}">
@@ -125,7 +125,8 @@
         </div>
 
         <div data-hint class="pointer-events-none absolute left-1/2 bottom-5 -translate-x-1/2 px-4 text-center text-[11px] font-mono uppercase tracking-[0.14em] text-white/40 transition-opacity duration-500">
-            {{ _('Потяните, чтобы повернуть · Ctrl + колесо или щипок — приближение') }}<span class="hidden md:inline"> · {{ _('правая кнопка — сдвиг') }}</span>
+            <span class="md:hidden">{{ _('Проведите пальцем, чтобы повернуть · щипок — приближение') }}</span>
+            <span class="hidden md:inline">{{ _('Потяните, чтобы повернуть · Ctrl + колесо или щипок — приближение') }} · {{ _('правая кнопка — сдвиг') }}</span>
         </div>
     </div>
 

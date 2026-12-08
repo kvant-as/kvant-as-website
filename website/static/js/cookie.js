@@ -69,6 +69,7 @@ function initCookieConsent() {
   banner.querySelector('[data-cookie-accept]').addEventListener('click', function () {
     document.cookie = NAME + '=1; Max-Age=31536000; Path=/; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
     hide();
+    document.dispatchEvent(new Event('cookie-consent'));
     var next = pending;
     pending = null;
     refreshCsrf().then(function () { if (next) next(); }, function () { if (next) next(); });
@@ -79,6 +80,8 @@ function initCookieConsent() {
     // при следующем запросе (она HttpOnly, из JS её не стереть).
     document.cookie = NAME + '=; Max-Age=0; Path=/; SameSite=Lax';
     fetch('/', { method: 'HEAD', credentials: 'same-origin' }).catch(function () {});
+    // Настройки версии для слабовидящих (static/js/a11y.js) тоже забываем.
+    try { localStorage.removeItem('kvant-a11y'); } catch (err) { /* нет доступа */ }
     pending = null;
     hide();
   });

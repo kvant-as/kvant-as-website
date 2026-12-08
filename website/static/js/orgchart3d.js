@@ -118,6 +118,9 @@ function init() {
   const canvasBox = host.querySelector('[data-canvas]');
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   canvasBox.appendChild(renderer.domElement);
+  // setSize(..., false) не трогает CSS-размер canvas, а буфер на экранах с плотностью 2–3
+  // (телефоны) в 2–3 раза больше контейнера — без этого видна только левая верхняя часть.
+  renderer.domElement.style.cssText = 'width:100%;height:100%;display:block';
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(0x050507, 22, 46);
@@ -287,7 +290,10 @@ function init() {
     // Вертикально модели нужно меньше места, чем по ширине (она шире, чем выше).
     const vFov = THREE.MathUtils.degToRad(camera.fov);
     const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
-    const fitDist = Math.max(7.4 / Math.tan(vFov / 2), 15 / Math.tan(hFov / 2));
+    // На вертикальном экране (телефон) целиком по ширине модель получается мелкой —
+    // подпускаем камеру ближе: крайние блоки чуть обрезаны, их видно при повороте.
+    const halfWidth = camera.aspect < 1 ? 10 : 15;
+    const fitDist = Math.max(7.4 / Math.tan(vFov / 2), halfWidth / Math.tan(hFov / 2));
     // При смене размера окна сохраняем приближение, которое выбрал зритель.
     const zoomRatio = cameraPlaced ? camera.position.distanceTo(controls.target) / baseDistance : 1;
     const dist = fitDist * zoomRatio;

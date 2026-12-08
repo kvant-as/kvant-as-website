@@ -1,0 +1,992 @@
+# Belarusian translations for kvant-as-website.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the kvant-as-website project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: kvant-as-website VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-08 16:02+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: be\n"
+"Language-Team: be <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: website/forms.py:9
+msgid "Имя"
+msgstr "Імя"
+
+#: website/forms.py:10
+msgid "Укажите, как к вам обращаться."
+msgstr "Пазначце, як да вас звяртацца."
+
+#: website/forms.py:13 website/templates/contact.html:72
+msgid "Телефон или email"
+msgstr "Тэлефон або email"
+
+#: website/forms.py:14
+msgid "Оставьте телефон или email для связи."
+msgstr "Пакіньце тэлефон або email для сувязі."
+
+#: website/forms.py:17
+msgid "Сообщение"
+msgstr "Паведамленне"
+
+#: website/forms.py:24 website/templates/contact.html:36
+msgid "Email"
+msgstr "Email"
+
+#: website/forms.py:25
+msgid "Введите email."
+msgstr "Увядзіце email."
+
+#: website/forms.py:25
+msgid "Некорректный email."
+msgstr "Некарэктны email."
+
+#: website/forms.py:28
+msgid "Пароль"
+msgstr "Пароль"
+
+#: website/forms.py:29
+msgid "Введите пароль."
+msgstr "Увядзіце пароль."
+
+#: website/projects_data.py:9
+msgid "АСУ ТП"
+msgstr "АСК ТП"
+
+#: website/projects_data.py:10
+msgid "Стоматология"
+msgstr "Стаматалогія"
+
+#: website/projects_data.py:11
+msgid "Веб-приложения"
+msgstr "Вэб-праграмы"
+
+#: website/templates/404.html:3
+msgid "Страница не найдена — Квант-АС"
+msgstr "Старонка не знойдзена — Квант-АС"
+
+#: website/templates/404.html:9 website/templates/base.html:490
+#: website/templates/base.html:656
+msgid "квант-ас"
+msgstr "квант-ас"
+
+#: website/templates/404.html:12
+msgid "Ошибка 404"
+msgstr "Памылка 404"
+
+#: website/templates/404.html:15
+msgid "Такой страницы нет — возможно, она была перемещена или адрес указан неверно."
+msgstr "Такой старонкі няма — магчыма, яна была перамешчана або адрас пазначаны няправільна."
+
+#: website/templates/404.html:18
+msgid "На главную"
+msgstr "На галоўную"
+
+#: website/templates/about.html:2
+msgid "О компании — Квант-АС"
+msgstr "Пра кампанію — Квант-АС"
+
+#: website/templates/about.html:8 website/templates/base.html:508
+#: website/templates/base.html:597
+msgid "О компании"
+msgstr "Пра кампанію"
+
+#: website/templates/about.html:11
+msgid "30 лет"
+msgstr "30 гадоў"
+
+#: website/templates/about.html:11
+msgid "опыта"
+msgstr "вопыту"
+
+#: website/templates/about.html:11
+msgid "в управлении производством"
+msgstr "у кіраванні вытворчасцю"
+
+#: website/templates/about.html:14
+msgid "Республиканское научно-производственное унитарное предприятие «Квант-АС» проектирует и внедряет автоматизированные системы управления, а также изготавливает зубные протезы для стоматологических поликлиник и кабинетов в собственной зуботехнической лаборатории."
+msgstr "Рэспубліканскае навукова-вытворчае ўнітарнае прадпрыемства «Квант-АС» праектуе і ўкараняе аўтаматызаваныя сістэмы кіравання, а таксама вырабляе зубныя пратэзы для стаматалагічных паліклінік і кабінетаў ва ўласнай зубатэхнічнай лабараторыі."
+
+#: website/templates/about.html:25
+msgid "Здание предприятия «Квант-АС»"
+msgstr "Будынак прадпрыемства «Квант-АС»"
+
+#: website/templates/about.html:33
+msgid "Мы работаем в структуре Комитета по стандартизации, метрологии и сертификации — это значит"
+msgstr "Мы працуем у структуры Камітэта па стандартызацыі, метралогіі і сертыфікацыі — гэта значыць"
+
+#: website/templates/about.html:34
+msgid "инженерная точность"
+msgstr "інжынерная дакладнасць"
+
+#: website/templates/about.html:35
+msgid "на каждом этапе: от проекта до сдачи системы «под ключ» и сервисного сопровождения."
+msgstr "на кожным этапе: ад праекта да здачы сістэмы «пад ключ» і сэрвіснага суправаджэння."
+
+#: website/templates/about.html:43
+msgid "Производство"
+msgstr "Вытворчасць"
+
+#: website/templates/about.html:44
+msgid "Как устроена наша работа"
+msgstr "Як уладкавана наша праца"
+
+#: website/templates/about.html:52
+msgid "Инженерный отдел"
+msgstr "Інжынерны аддзел"
+
+#: website/templates/about.html:53
+msgid "Производственный участок"
+msgstr "Вытворчы ўчастак"
+
+#: website/templates/about.html:54 website/templates/begin.html:87
+#: website/templates/services.html:56
+msgid "Изготовление шкафов автоматики"
+msgstr "Выраб шаф аўтаматыкі"
+
+#: website/templates/about.html:55 website/templates/begin.html:97
+#: website/templates/contact.html:103 website/templates/licenses.html:40
+#: website/templates/services.html:70
+msgid "Зуботехническая лаборатория"
+msgstr "Зубатэхнічная лабараторыя"
+
+#: website/templates/about.html:74
+msgid "Руководство"
+msgstr "Кіраўніцтва"
+
+#: website/templates/about.html:75
+msgid "Кто отвечает за результат"
+msgstr "Хто адказвае за вынік"
+
+#: website/templates/about.html:82
+msgid "Фёдор Шнитовский"
+msgstr "Фёдар Шнітоўскі"
+
+#: website/templates/about.html:82 website/templates/about.html:137
+msgid "Директор"
+msgstr "Дырэктар"
+
+#: website/templates/about.html:83
+msgid "Анатолий Жур"
+msgstr "Анатоль Жур"
+
+#: website/templates/about.html:83
+msgid "Первый заместитель директора — главный инженер"
+msgstr "Першы намеснік дырэктара — галоўны інжынер"
+
+#: website/templates/about.html:84
+msgid "Тамара Акулич"
+msgstr "Тамара Акуліч"
+
+#: website/templates/about.html:84
+msgid "Заместитель директора по экономике — главный бухгалтер"
+msgstr "Намеснік дырэктара па эканоміцы — галоўны бухгалтар"
+
+#: website/templates/about.html:104
+msgid "Структура"
+msgstr "Структура"
+
+#: website/templates/about.html:105
+msgid "Структура организации"
+msgstr "Структура арганізацыі"
+
+#: website/templates/about.html:106
+msgid "Прокрутите по горизонтали, чтобы увидеть схему целиком →"
+msgstr "Пракруціце па гарызанталі, каб убачыць схему цалкам →"
+
+#: website/templates/about.html:116
+msgid "Приблизить"
+msgstr "Наблізіць"
+
+#: website/templates/about.html:119
+msgid "Отдалить"
+msgstr "Аддаліць"
+
+#: website/templates/about.html:122
+msgid "Вернуть вид"
+msgstr "Вярнуць выгляд"
+
+#: website/templates/about.html:128
+msgid "Проведите пальцем, чтобы повернуть · щипок — приближение"
+msgstr "Правядзіце пальцам, каб павярнуць · шчыпок — набліжэнне"
+
+#: website/templates/about.html:129
+msgid "Потяните, чтобы повернуть · Ctrl + колесо или щипок — приближение"
+msgstr "Пацягніце, каб павярнуць · Ctrl + кола або шчыпок — набліжэнне"
+
+#: website/templates/about.html:129
+msgid "правая кнопка — сдвиг"
+msgstr "правая кнопка — зрух"
+
+#: website/templates/about.html:139
+msgid "Бухгалтерско-финансовая группа"
+msgstr "Бухгалтарска-фінансавая група"
+
+#: website/templates/about.html:140
+msgid "Инспектор по кадрам"
+msgstr "Інспектар па кадрах"
+
+#: website/templates/about.html:142
+msgid "Главный инженер"
+msgstr "Галоўны інжынер"
+
+#: website/templates/about.html:145
+msgid "Отдел разработки АСУ ТП"
+msgstr "Аддзел распрацоўкі АСК ТП"
+
+#: website/templates/about.html:147
+msgid "Группа изготовления технических устройств"
+msgstr "Група вырабу тэхнічных прылад"
+
+#: website/templates/about.html:150
+msgid "Отдел разработки информационных систем"
+msgstr "Аддзел распрацоўкі інфармацыйных сістэм"
+
+#: website/templates/about.html:153
+msgid "Металлокерамическая лаборатория"
+msgstr "Металакерамічная лабараторыя"
+
+#: website/templates/about.html:154
+msgid "Административно-хозяйственная служба"
+msgstr "Адміністрацыйна-гаспадарчая служба"
+
+#: website/templates/about.html:171 website/templates/begin.html:209
+#: website/templates/services.html:118
+msgid "Заявка"
+msgstr "Заяўка"
+
+#: website/templates/about.html:172 website/templates/begin.html:210
+#: website/templates/services.html:119
+msgid "Готовы обсудить ваш объект?"
+msgstr "Гатовыя абмеркаваць ваш аб’ект?"
+
+#: website/templates/about.html:173 website/templates/begin.html:211
+#: website/templates/services.html:120
+msgid "Расскажите о задаче — подберём решение для производства или клиники и рассчитаем стоимость."
+msgstr "Раскажыце пра задачу — падбярэм рашэнне для вытворчасці або клінікі і разлічым кошт."
+
+#: website/templates/about.html:180 website/templates/begin.html:218
+#: website/templates/services.html:127
+msgid "Форма заявки"
+msgstr "Форма заяўкі"
+
+#: website/templates/base.html:480 website/templates/base.html:487
+#: website/templates/news_detail.html:2 website/templates/project_detail.html:2
+msgid "Квант-АС"
+msgstr "Квант-АС"
+
+#: website/templates/base.html:487 website/templates/base.html:494
+#: website/templates/base.html:593
+msgid "Главная"
+msgstr "Галоўная"
+
+#: website/templates/base.html:495 website/templates/base.html:594
+#: website/templates/begin.html:71 website/templates/services.html:8
+msgid "Услуги"
+msgstr "Паслугі"
+
+#: website/templates/base.html:496 website/templates/base.html:595
+#: website/templates/projects.html:8
+msgid "Проекты"
+msgstr "Праекты"
+
+#: website/templates/base.html:497 website/templates/base.html:596
+#: website/templates/begin.html:174 website/templates/news.html:7
+#: website/templates/news_detail.html:33
+msgid "Новости"
+msgstr "Навіны"
+
+#: website/templates/base.html:498 website/templates/base.html:598
+#: website/templates/base.html:689 website/templates/contact.html:8
+msgid "Контакты"
+msgstr "Кантакты"
+
+#: website/templates/base.html:502
+msgid "Ещё"
+msgstr "Яшчэ"
+
+#: website/templates/base.html:509 website/templates/base.html:599
+#: website/templates/jobs.html:7
+msgid "Вакансии"
+msgstr "Вакансіі"
+
+#: website/templates/base.html:510 website/templates/base.html:600
+#: website/templates/licenses.html:7
+msgid "Лицензии"
+msgstr "Ліцэнзіі"
+
+#: website/templates/base.html:520 website/templates/base.html:525
+msgid "Версия для слабовидящих"
+msgstr "Версія для слабавідушчых"
+
+#: website/templates/base.html:546 website/templates/base.html:613
+msgid "Связаться с нами"
+msgstr "Звязацца з намі"
+
+#: website/templates/base.html:551
+msgid "Меню"
+msgstr "Меню"
+
+#: website/templates/base.html:559
+msgid "Настройки версии для слабовидящих"
+msgstr "Налады версіі для слабавідушчых"
+
+#: website/templates/base.html:561
+msgid "Размер шрифта"
+msgstr "Памер шрыфту"
+
+#: website/templates/base.html:562
+msgid "Шрифт"
+msgstr "Шрыфт"
+
+#: website/templates/base.html:563
+msgid "Крупный шрифт"
+msgstr "Буйны шрыфт"
+
+#: website/templates/base.html:564
+msgid "Очень крупный шрифт"
+msgstr "Вельмі буйны шрыфт"
+
+#: website/templates/base.html:565
+msgid "Максимальный шрифт"
+msgstr "Максімальны шрыфт"
+
+#: website/templates/base.html:567
+msgid "Цветовая схема"
+msgstr "Каляровая схема"
+
+#: website/templates/base.html:568
+msgid "Цвет"
+msgstr "Колер"
+
+#: website/templates/base.html:569
+msgid "Белый текст на чёрном"
+msgstr "Белы тэкст на чорным"
+
+#: website/templates/base.html:570
+msgid "Чёрный текст на белом"
+msgstr "Чорны тэкст на белым"
+
+#: website/templates/base.html:571
+msgid "Тёмно-синий текст на голубом"
+msgstr "Цёмна-сіні тэкст на блакітным"
+
+#: website/templates/base.html:573 website/templates/base.html:574
+msgid "Изображения"
+msgstr "Выявы"
+
+#: website/templates/base.html:575
+msgid "Вкл"
+msgstr "Укл"
+
+#: website/templates/base.html:576
+msgid "Ч/б"
+msgstr "Ч/б"
+
+#: website/templates/base.html:577
+msgid "Выкл"
+msgstr "Выкл"
+
+#: website/templates/base.html:579
+msgid "Интервал между буквами"
+msgstr "Інтэрвал паміж літарамі"
+
+#: website/templates/base.html:580
+msgid "Интервал"
+msgstr "Інтэрвал"
+
+#: website/templates/base.html:581
+msgid "Обычный"
+msgstr "Звычайны"
+
+#: website/templates/base.html:582
+msgid "Средний"
+msgstr "Сярэдні"
+
+#: website/templates/base.html:583
+msgid "Большой"
+msgstr "Вялікі"
+
+#: website/templates/base.html:585
+msgid "Обычная версия"
+msgstr "Звычайная версія"
+
+#: website/templates/base.html:604
+msgid "Язык"
+msgstr "Мова"
+
+#: website/templates/base.html:659
+msgid "Республиканское научно-производственное унитарное предприятие. 30 лет опыта в решении вопросов управления производством."
+msgstr "Рэспубліканскае навукова-вытворчае ўнітарнае прадпрыемства. 30 гадоў вопыту ў вырашэнні пытанняў кіравання вытворчасцю."
+
+#: website/templates/base.html:665
+msgid "Канал на Rutube"
+msgstr "Канал на Rutube"
+
+#: website/templates/base.html:674
+msgid "Канал в Telegram"
+msgstr "Канал у Telegram"
+
+#: website/templates/base.html:681
+msgid "Мы на GitHub"
+msgstr "Мы на GitHub"
+
+#: website/templates/base.html:691 website/templates/contact.html:29
+#: website/templates/contact.html:151
+msgid "г. Минск, ул. Старовиленская, 54"
+msgstr "г. Мінск, вул. Старавіленская, 54"
+
+#: website/templates/base.html:696 website/templates/contact.html:40
+msgid "Режим работы"
+msgstr "Рэжым працы"
+
+#: website/templates/base.html:698 website/templates/contact.html:42
+msgid "Пн–Чт: 8:15–17:30"
+msgstr "Пн–Чц: 8:15–17:30"
+
+#: website/templates/base.html:699 website/templates/contact.html:43
+msgid "Пт: 8:15–15:45"
+msgstr "Пт: 8:15–15:45"
+
+#: website/templates/base.html:705 website/templates/begin.html:14
+msgid "УП «Квант-АС»"
+msgstr "УП «Квант-АС»"
+
+#: website/templates/base.html:706
+msgid "Настройки cookie"
+msgstr "Налады cookie"
+
+#: website/templates/base.html:717
+msgid "Чтобы отправить форму, нужна техническая cookie — она защищает форму от подделки."
+msgstr "Каб адправіць форму, патрэбна тэхнічная cookie — яна абараняе форму ад падробкі."
+
+#: website/templates/base.html:718
+msgid "Чтобы запомнить выбранный язык, нужна cookie."
+msgstr "Каб запомніць абраную мову, патрэбна cookie."
+
+#: website/templates/base.html:719
+msgid "Cookie"
+msgstr "Cookie"
+
+#: website/templates/base.html:721
+msgid "Сайт использует одну техническую cookie: она защищает формы от подделки. Рекламы и аналитики нет. Пока вы не согласитесь, мы ничего не сохраняем в вашем браузере."
+msgstr "Сайт выкарыстоўвае адну тэхнічную cookie: яна абараняе формы ад падробкі. Рэкламы і аналітыкі няма. Пакуль вы не пагодзіцеся, мы нічога не захоўваем у вашым браўзеры."
+
+#: website/templates/base.html:726
+msgid "Принять"
+msgstr "Прыняць"
+
+#: website/templates/base.html:729
+msgid "Отказаться"
+msgstr "Адмовіцца"
+
+#: website/templates/begin.html:2
+msgid "Квант-АС — автоматизированные системы управления и зуботехническая лаборатория"
+msgstr "Квант-АС — аўтаматызаваныя сістэмы кіравання і зубатэхнічная лабараторыя"
+
+#: website/templates/begin.html:17
+msgid "Наша задача"
+msgstr "Наша задача"
+
+#: website/templates/begin.html:17
+msgid "решить проблемы"
+msgstr "вырашыць праблемы"
+
+#: website/templates/begin.html:17
+msgid "вашего производства наиболее эффективно"
+msgstr "вашай вытворчасці найбольш эфектыўна"
+
+#: website/templates/begin.html:20
+msgid "Проектируем и внедряем автоматизированные системы управления, а также изготавливаем зубные протезы и коронки для стоматологических поликлиник и кабинетов."
+msgstr "Праектуем і ўкараняем аўтаматызаваныя сістэмы кіравання, а таксама вырабляем зубныя пратэзы і каронкі для стаматалагічных паліклінік і кабінетаў."
+
+#: website/templates/begin.html:24 website/templates/contact.html:59
+msgid "Оставить заявку"
+msgstr "Пакінуць заяўку"
+
+#: website/templates/begin.html:27
+msgid "Наши услуги"
+msgstr "Нашы паслугі"
+
+#: website/templates/begin.html:42
+msgid "Мы помогаем"
+msgstr "Мы дапамагаем"
+
+#: website/templates/begin.html:42
+msgid "автоматизировать"
+msgstr "аўтаматызаваць"
+
+#: website/templates/begin.html:42
+msgid "производство и изготавливаем протезы для стоматологических клиник — быстро и с гарантией качества."
+msgstr "вытворчасць і вырабляем пратэзы для стаматалагічных клінік — хутка і з гарантыяй якасці."
+
+#: website/templates/begin.html:48
+msgid "Показатели"
+msgstr "Паказчыкі"
+
+#: website/templates/begin.html:49
+msgid "Цифры говорят сами за себя"
+msgstr "Лічбы гавораць самі за сябе"
+
+#: website/templates/begin.html:50
+msgid "Ориентировочные показатели — уточняются под конкретный проект."
+msgstr "Арыентацыйныя паказчыкі — удакладняюцца пад канкрэтны праект."
+
+#: website/templates/begin.html:54
+msgid "30+"
+msgstr "30+"
+
+#: website/templates/begin.html:54
+msgid "лет опыта"
+msgstr "гадоў вопыту"
+
+#: website/templates/begin.html:55
+msgid "20+"
+msgstr "20+"
+
+#: website/templates/begin.html:55
+msgid "внедрённых АСУ ТП"
+msgstr "укаранёных АСК ТП"
+
+#: website/templates/begin.html:56
+msgid "25+"
+msgstr "25+"
+
+#: website/templates/begin.html:56
+msgid "лет зуботехнической лаборатории"
+msgstr "гадоў зубатэхнічнай лабараторыі"
+
+#: website/templates/begin.html:57
+msgid "24ч"
+msgstr "24 г"
+
+#: website/templates/begin.html:57
+msgid "время реакции сервиса"
+msgstr "час рэакцыі сэрвісу"
+
+#: website/templates/begin.html:72
+msgid "Два направления работы"
+msgstr "Два напрамкі працы"
+
+#: website/templates/begin.html:79 website/templates/services.html:23
+msgid "Автоматизированные системы управления"
+msgstr "Аўтаматызаваныя сістэмы кіравання"
+
+#: website/templates/begin.html:81
+msgid "Полный цикл создания АСУ ТП: от проекта до пусконаладки и сдачи системы «под ключ»."
+msgstr "Поўны цыкл стварэння АСК ТП: ад праекта да пусканаладкі і здачы сістэмы «пад ключ»."
+
+#: website/templates/begin.html:84 website/templates/services.html:38
+msgid "Разработка проекта АСУ ИТС"
+msgstr "Распрацоўка праекта АСК ІТС"
+
+#: website/templates/begin.html:85 website/templates/services.html:44
+msgid "Пусконаладочные работы"
+msgstr "Пусканаладачныя работы"
+
+#: website/templates/begin.html:86 website/templates/services.html:50
+msgid "Разработка информационных систем"
+msgstr "Распрацоўка інфармацыйных сістэм"
+
+#: website/templates/begin.html:90 website/templates/begin.html:108
+#: website/templates/projects.html:50
+msgid "Подробнее"
+msgstr "Падрабязней"
+
+#: website/templates/begin.html:99
+msgid "Металлокерамическая лаборатория для стоматологических поликлиник и кабинетов — более 25 лет опыта."
+msgstr "Металакерамічная лабараторыя для стаматалагічных паліклінік і кабінетаў — больш за 25 гадоў вопыту."
+
+#: website/templates/begin.html:102
+msgid "Литьё каркасов и цельнолитых протезов"
+msgstr "Ліццё каркасаў і суцэльналітых пратэзаў"
+
+#: website/templates/begin.html:103 website/templates/services.html:91
+msgid "Бюгельное протезирование"
+msgstr "Бюгельнае пратэзаванне"
+
+#: website/templates/begin.html:104
+msgid "Термопрессование из ацеталовых смол"
+msgstr "Тэрмапрэсаванне з ацэталавых смол"
+
+#: website/templates/begin.html:105
+msgid "Цифровое моделирование и 3D-печать"
+msgstr "Лічбавае мадэляванне і 3D-друк"
+
+#: website/templates/begin.html:120
+msgid "Референсы"
+msgstr "Рэферэнсы"
+
+#: website/templates/begin.html:121
+msgid "Наши системы работают на значимых объектах страны"
+msgstr "Нашы сістэмы працуюць на значных аб’ектах краіны"
+
+#: website/templates/begin.html:162 website/templates/project_detail.html:8
+msgid "Все проекты"
+msgstr "Усе праекты"
+
+#: website/templates/begin.html:175
+msgid "Последняя новость"
+msgstr "Апошняя навіна"
+
+#: website/templates/begin.html:178 website/templates/news_detail.html:7
+msgid "Все новости"
+msgstr "Усе навіны"
+
+#: website/templates/begin.html:198
+msgid "Читать"
+msgstr "Чытаць"
+
+#: website/templates/contact.html:2
+msgid "Контакты — Квант-АС"
+msgstr "Кантакты — Квант-АС"
+
+#: website/templates/contact.html:11
+msgid "Свяжитесь"
+msgstr "Звяжыцеся"
+
+#: website/templates/contact.html:11
+msgid "с нами"
+msgstr "з намі"
+
+#: website/templates/contact.html:14
+msgid "Расскажите о задаче — подберём решение для производства или клиники и свяжемся с вами."
+msgstr "Раскажыце пра задачу — падбярэм рашэнне для вытворчасці або клінікі і звяжамся з вамі."
+
+#: website/templates/contact.html:24
+msgid "Реквизиты"
+msgstr "Рэквізіты"
+
+#: website/templates/contact.html:28
+msgid "Адрес"
+msgstr "Адрас"
+
+#: website/templates/contact.html:32
+msgid "Телефон"
+msgstr "Тэлефон"
+
+#: website/templates/contact.html:47
+msgid "Предприятие"
+msgstr "Прадпрыемства"
+
+#: website/templates/contact.html:48
+msgid "Республиканское научно-производственное унитарное предприятие «Квант-АС»"
+msgstr "Рэспубліканскае навукова-вытворчае ўнітарнае прадпрыемства «Квант-АС»"
+
+#: website/templates/contact.html:51
+msgid "Вышестоящая организация"
+msgstr "Вышэйстаячая арганізацыя"
+
+#: website/templates/contact.html:52
+msgid "Департамент по энергоэффективности Государственного комитета по стандартизации Республики Беларусь"
+msgstr "Дэпартамент па энергаэфектыўнасці Дзяржаўнага камітэта па стандартызацыі Рэспублікі Беларусь"
+
+#: website/templates/contact.html:65
+msgid "Ваше имя"
+msgstr "Ваша імя"
+
+#: website/templates/contact.html:79
+msgid "Коротко о задаче"
+msgstr "Коратка пра задачу"
+
+#: website/templates/contact.html:86
+msgid "Отправить"
+msgstr "Адправіць"
+
+#: website/templates/contact.html:97
+msgid "Направления"
+msgstr "Напрамкі"
+
+#: website/templates/contact.html:98
+msgid "С кем связаться по конкретному вопросу"
+msgstr "З кім звязацца па канкрэтным пытанні"
+
+#: website/templates/contact.html:104
+msgid "Шестакова Елена Григорьевна, заведующая"
+msgstr "Шастакова Алена Рыгораўна, загадчыца"
+
+#: website/templates/contact.html:106
+msgid "email уточняется"
+msgstr "email удакладняецца"
+
+#: website/templates/contact.html:109
+msgid "Контакты для СМИ"
+msgstr "Кантакты для СМІ"
+
+#: website/templates/contact.html:110
+msgid "Санников Вячеслав Степанович, начальник отдела разработки информационных систем"
+msgstr "Саннікаў Вячаслаў Сцяпанавіч, начальнік аддзела распрацоўкі інфармацыйных сістэм"
+
+#: website/templates/contact.html:121
+msgid "Приём граждан"
+msgstr "Прыём грамадзян"
+
+#: website/templates/contact.html:122
+msgid "График личного приёма руководством"
+msgstr "Графік асабістага прыёму кіраўніцтвам"
+
+#: website/templates/contact.html:127
+msgid "Директор — Шнитовский Ф. Е."
+msgstr "Дырэктар — Шнітоўскі Ф. Я."
+
+#: website/templates/contact.html:128
+msgid "1-я среда месяца, 17:00–18:00"
+msgstr "1-я серада месяца, 17:00–18:00"
+
+#: website/templates/contact.html:131
+msgid "Первый заместитель директора — Жур А. Р."
+msgstr "Першы намеснік дырэктара — Жур А. Р."
+
+#: website/templates/contact.html:132
+msgid "3-я среда месяца, 17:00–18:00"
+msgstr "3-я серада месяца, 17:00–18:00"
+
+#: website/templates/contact.html:135
+msgid "Заместитель директора — Акулич Т. Г."
+msgstr "Намеснік дырэктара — Акуліч Т. Р."
+
+#: website/templates/contact.html:136
+msgid "2-я среда месяца, 17:00–18:00"
+msgstr "2-я серада месяца, 17:00–18:00"
+
+#: website/templates/contact.html:140
+msgid "Письменные обращения можно подать через государственную систему"
+msgstr "Пісьмовыя звароты можна падаць праз дзяржаўную сістэму"
+
+#: website/templates/contact.html:149
+msgid "Как добраться"
+msgstr "Як дабрацца"
+
+#: website/templates/contact.html:150
+msgid "Карта проезда"
+msgstr "Карта праезду"
+
+#: website/templates/contact.html:154
+msgid "Открыть на Яндекс.Картах"
+msgstr "Адкрыць на Яндэкс.Картах"
+
+#: website/templates/jobs.html:2
+msgid "Вакансии — Квант-АС"
+msgstr "Вакансіі — Квант-АС"
+
+#: website/templates/jobs.html:10
+msgid "Работа в"
+msgstr "Праца ў"
+
+#: website/templates/jobs.html:10
+msgid "«Квант-АС»"
+msgstr "«Квант-АС»"
+
+#: website/templates/jobs.html:28
+msgid "Заинтересовала одна из вакансий?"
+msgstr "Зацікавіла адна з вакансій?"
+
+#: website/templates/jobs.html:30
+msgid "Откликнуться"
+msgstr "Адгукнуцца"
+
+#: website/templates/jobs.html:38
+msgid "Сейчас открытых вакансий нет. Если хотите работать с нами — напишите, расскажите о себе, и мы свяжемся, когда появится подходящая позиция."
+msgstr "Цяпер адкрытых вакансій няма. Калі хочаце працаваць з намі — напішыце, раскажыце пра сябе, і мы звяжамся, калі з’явіцца падыходная пазіцыя."
+
+#: website/templates/jobs.html:41
+msgid "Написать нам"
+msgstr "Напісаць нам"
+
+#: website/templates/licenses.html:2
+msgid "Лицензии — Квант-АС"
+msgstr "Ліцэнзіі — Квант-АС"
+
+#: website/templates/licenses.html:10
+msgid "Разрешительная"
+msgstr "Дазвольная"
+
+#: website/templates/licenses.html:10
+msgid "документация"
+msgstr "дакументацыя"
+
+#: website/templates/licenses.html:13
+msgid "Оригиналы документов — в офисе предприятия, предоставляются по запросу."
+msgstr "Арыгіналы дакументаў — у офісе прадпрыемства, прадастаўляюцца па запыце."
+
+#: website/templates/licenses.html:20
+msgid "Лицензии Госпромнадзора"
+msgstr "Ліцэнзіі Дзяржпрамнагляду"
+
+#: website/templates/licenses.html:22
+msgid "На виды деятельности, связанные с проектированием и монтажом систем автоматизации промышленных объектов."
+msgstr "На віды дзейнасці, звязаныя з праектаваннем і мантажом сістэм аўтаматызацыі прамысловых аб’ектаў."
+
+#: website/templates/licenses.html:26
+msgid "Аттестат соответствия"
+msgstr "Атэстат адпаведнасці"
+
+#: website/templates/licenses.html:28
+msgid "На право разработки разделов проектной документации для объектов строительства I–IV классов сложности."
+msgstr "На права распрацоўкі раздзелаў праектнай дакументацыі для аб’ектаў будаўніцтва I–IV класаў складанасці."
+
+#: website/templates/licenses.html:32
+msgid "СТБ ISO 9001-2015"
+msgstr "СТБ ISO 9001-2015"
+
+#: website/templates/licenses.html:34
+msgid "Система менеджмента качества предприятия сертифицирована на соответствие стандарту."
+msgstr "Сістэма менеджменту якасці прадпрыемства сертыфікавана на адпаведнасць стандарту."
+
+#: website/templates/licenses.html:42
+msgid "Лицензия Министерства здравоохранения Республики Беларусь № 02040/485, сертификация БелГИСС."
+msgstr "Ліцэнзія Міністэрства аховы здароўя Рэспублікі Беларусь № 02040/485, сертыфікацыя БелДІСС."
+
+#: website/templates/news.html:2
+msgid "Новости — Квант-АС"
+msgstr "Навіны — Квант-АС"
+
+#: website/templates/news.html:10
+msgid "Что происходит"
+msgstr "Што адбываецца"
+
+#: website/templates/news.html:10
+msgid "в компании"
+msgstr "у кампаніі"
+
+#: website/templates/news.html:37
+msgid "Новостей пока нет — загляните позже."
+msgstr "Навін пакуль няма — зазірніце пазней."
+
+#: website/templates/news_detail.html:34
+msgid "Ещё новости"
+msgstr "Яшчэ навіны"
+
+#: website/templates/project_detail.html:39
+msgid "Что сделано"
+msgstr "Што зроблена"
+
+#: website/templates/project_detail.html:43
+msgid "Направление"
+msgstr "Напрамак"
+
+#: website/templates/project_detail.html:47
+msgid "Обсудить похожий проект"
+msgstr "Абмеркаваць падобны праект"
+
+#: website/templates/project_detail.html:60
+msgid "Другие проекты в этом направлении"
+msgstr "Іншыя праекты ў гэтым напрамку"
+
+#: website/templates/projects.html:2
+msgid "Проекты — Квант-АС"
+msgstr "Праекты — Квант-АС"
+
+#: website/templates/projects.html:11
+msgid "Что мы"
+msgstr "Што мы"
+
+#: website/templates/projects.html:11
+msgid "уже сделали"
+msgstr "ужо зрабілі"
+
+#: website/templates/projects.html:14
+msgid "Автоматизация промышленных объектов, зуботехническая лаборатория для стоматологических клиник и наши веб-проекты."
+msgstr "Аўтаматызацыя прамысловых аб’ектаў, зубатэхнічная лабараторыя для стаматалагічных клінік і нашы вэб-праекты."
+
+#: website/templates/projects.html:22
+msgid "Все"
+msgstr "Усе"
+
+#: website/templates/projects.html:56
+msgid "В этой категории пока нет опубликованных проектов."
+msgstr "У гэтай катэгорыі пакуль няма апублікаваных праектаў."
+
+#: website/templates/services.html:2
+msgid "Услуги — Квант-АС"
+msgstr "Паслугі — Квант-АС"
+
+#: website/templates/services.html:11
+msgid "Два направления"
+msgstr "Два напрамкі"
+
+#: website/templates/services.html:11
+msgid "одной команды"
+msgstr "адной каманды"
+
+#: website/templates/services.html:14
+msgid "Промышленная автоматизация с сорокалетней историей и зуботехническая лаборатория для стоматологических клиник."
+msgstr "Прамысловая аўтаматызацыя з сарокагадовай гісторыяй і зубатэхнічная лабараторыя для стаматалагічных клінік."
+
+#: website/templates/services.html:22
+msgid "Направление 01"
+msgstr "Напрамак 01"
+
+#: website/templates/services.html:27
+msgid "Автоматизация технологических процессов повышает эффективность производства, экономичность и безопасность труда. Работаем с оборудованием Rockwell Automation, Siemens, Omron и Schneider Electric."
+msgstr "Аўтаматызацыя тэхналагічных працэсаў павышае эфектыўнасць вытворчасці, эканамічнасць і бяспеку працы. Працуем з абсталяваннем Rockwell Automation, Siemens, Omron і Schneider Electric."
+
+#: website/templates/services.html:30
+msgid "Смотреть проекты АСУ ТП"
+msgstr "Глядзець праекты АСК ТП"
+
+#: website/templates/services.html:40
+msgid "Техническое задание и проект автоматизации технологических процессов и инженерных систем объекта — вентиляции, кондиционирования, отопления, холодоснабжения, освещения. Изготовление шкафов автоматики и диспетчеризации, поставка программно-технического комплекса, пусконаладка, обучение персонала, ввод в эксплуатацию, гарантийное и постгарантийное обслуживание, консультации."
+msgstr "Тэхнічнае заданне і праект аўтаматызацыі тэхналагічных працэсаў і інжынерных сістэм аб’екта — вентыляцыі, кандыцыянавання, ацяплення, холадазабеспячэння, асвятлення. Выраб шаф аўтаматыкі і дыспетчарызацыі, пастаўка праграмна-тэхнічнага комплексу, пусканаладка, навучанне персаналу, увод у эксплуатацыю, гарантыйнае і паслягарантыйнае абслугоўванне, кансультацыі."
+
+#: website/templates/services.html:46
+msgid "Финальный этап создания АСУ, от которого зависит эффективность и стабильность работы всей системы — поэтому доверяем его только высококвалифицированным инженерам. Выполняем в согласованные сроки, после сдачи системы сопровождаем её на всём сроке эксплуатации."
+msgstr "Фінальны этап стварэння АСК, ад якога залежыць эфектыўнасць і стабільнасць работы ўсёй сістэмы — таму давяраем яго толькі высокакваліфікаваным інжынерам. Выконваем ва ўзгодненыя тэрміны, пасля здачы сістэмы суправаджаем яе на ўсім тэрміне эксплуатацыі."
+
+#: website/templates/services.html:52
+msgid "Создаём и развиваем автоматизированные информационные системы: от систем управления производством (АСУП) до учётных и отчётных. Среди внедрённых — АСУ Государственного хранилища драгоценных металлов и драгоценных камней Республики Беларусь и интегрированная система Департамента по энергоэффективности Госстандарта. Автоматизируем сбор статистической отчётности по энергосбережению с применением инфраструктуры электронной цифровой подписи."
+msgstr "Ствараем і развіваем аўтаматызаваныя інфармацыйныя сістэмы: ад сістэм кіравання вытворчасцю (АСКВ) да ўліковых і справаздачных. Сярод укаранёных — АСК Дзяржаўнага сховішча каштоўных металаў і каштоўных камянёў Рэспублікі Беларусь і інтэграваная сістэма Дэпартамента па энергаэфектыўнасці Дзяржстандарту. Аўтаматызуем збор статыстычнай справаздачнасці па энергазберажэнні з выкарыстаннем інфраструктуры электроннага лічбавага подпісу."
+
+#: website/templates/services.html:58
+msgid "Шкафы АСУ — для крупных производств, общественных зданий, гипермаркетов, жилых комплексов и коттеджей. Минимальный заказ — одна единица, собственное программное обеспечение, компоненты разных производителей под нужный баланс цены и функциональности. Автоматизация теплоузлов, вентиляции и микроклимата, освещения, мониторинг оборудования по датчикам, рабочие места диспетчера. Гарантия — 24 месяца с момента поставки."
+msgstr "Шафы АСК — для буйных вытворчасцей, грамадскіх будынкаў, гіпермаркетаў, жылых комплексаў і катэджаў. Мінімальная замова — адна адзінка, уласнае праграмнае забеспячэнне, кампаненты розных вытворцаў пад патрэбны баланс кошту і функцыянальнасці. Аўтаматызацыя цеплавузлоў, вентыляцыі і мікраклімату, асвятлення, маніторынг абсталявання па датчыках, працоўныя месцы дыспетчара. Гарантыя — 24 месяцы з моманту пастаўкі."
+
+#: website/templates/services.html:69
+msgid "Направление 02"
+msgstr "Напрамак 02"
+
+#: website/templates/services.html:74
+msgid "Металлокерамическая зуботехническая лаборатория для стоматологических поликлиник и кабинетов — более 25 лет опыта, лицензия Минздрава Республики Беларусь № 02040/485, сертификация БелГИСС."
+msgstr "Металакерамічная зубатэхнічная лабараторыя для стаматалагічных паліклінік і кабінетаў — больш за 25 гадоў вопыту, ліцэнзія Мінаховы здароўя Рэспублікі Беларусь № 02040/485, сертыфікацыя БелДІСС."
+
+#: website/templates/services.html:77
+msgid "Смотреть проекты для клиник"
+msgstr "Глядзець праекты для клінік"
+
+#: website/templates/services.html:85
+msgid "Литьё каркасов и протезов"
+msgstr "Ліццё каркасаў і пратэзаў"
+
+#: website/templates/services.html:87
+msgid "Каркасы металлокерамических и цельнолитых протезов, вкладки — на материалах Heranium NA, Heranium P, Interdent."
+msgstr "Каркасы металакерамічных і суцэльналітых пратэзаў, укладкі — на матэрыялах Heranium NA, Heranium P, Interdent."
+
+#: website/templates/services.html:93
+msgid "Литьё бюгельных протезов на огнеупорных и гипсовых моделях."
+msgstr "Ліццё бюгельных пратэзаў на вогнетрывалых і гіпсавых мадэлях."
+
+#: website/templates/services.html:97
+msgid "Термопрессование"
+msgstr "Тэрмапрэсаванне"
+
+#: website/templates/services.html:99
+msgid "Каркасы, кламмеры, базисы и полные протезы из ацеталовых смол и других полимерных материалов — TSM-Acetal, T-Cristal, Basic Elast, Acron."
+msgstr "Каркасы, кламеры, базісы і поўныя пратэзы з ацэталавых смол і іншых палімерных матэрыялаў — TSM-Acetal, T-Cristal, Basic Elast, Acron."
+
+#: website/templates/services.html:103
+msgid "Цифровое моделирование"
+msgstr "Лічбавае мадэляванне"
+
+#: website/templates/services.html:105
+msgid "Компьютерное моделирование протезов сканером Medit T150 в Exocad и Partial CAD, 3D-печать на Formlabs Form 3B."
+msgstr "Камп’ютарнае мадэляванне пратэзаў сканерам Medit T150 у Exocad і Partial CAD, 3D-друк на Formlabs Form 3B."
+
